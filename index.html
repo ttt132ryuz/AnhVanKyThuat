@@ -18,7 +18,7 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            signal: { green: '#10b981', blue: '#3b82f6', orange: '#f59e0b', gray: '#64748b' }
+            signal: { green: '#16a34a', blue: '#2563eb', orange: '#ea580c', gray: '#475569' }
           }
         }
       }
@@ -203,65 +203,86 @@
       { unit: 7, term: "Interrupt", ipa: "/ˌɪntəˈrʌpt/", vn: "Ngắt phần cứng/phần mềm", def: "Signal that temporarily pauses normal execution so the CPU can immediately handle an urgent event." }
     ];
 
+    function speakTerm(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast("Trình duyệt không hỗ trợ phát âm tự động.", "error");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
     const UNITS_DATA = {
       1: {
         id: 1,
-        title: "Unit 1: Technical English & Mechatronics",
+        title: "Unit 1: Technical English & Mechatronics (Trang 4–8)",
         shortTitle: "Unit 1: Mechatronics",
-        subtitle: "Khái niệm Cơ điện tử, tư duy hệ thống (Vòng lặp phản hồi), Mệnh đề quan hệ & Mô tả hệ thống",
+        subtitle: "Khái niệm Cơ điện tử, tư duy hệ thống (Vòng lặp phản hồi), Ví dụ Cửa tự động, Mệnh đề quan hệ & Mô tả hệ thống",
         color: "emerald",
-        coreIdea: "Understand what Mechatronics is, how a complete system works in a closed loop, and how Technical English describes it clearly.",
+        coreIdea: "Understand what Mechatronics is, how a complete system works, and how Technical English describes it clearly. Think in a loop: SENSE → DECIDE → ACT → MEASURE AGAIN.",
         whyMatters: "Modern robots, drones, EVs, CNC machines, 3D printers, and smart appliances depend on integration, automation, accuracy, and feedback.",
         definitions: [
-          { title: "Technical English (Tiếng Anh Kỹ thuật)", text: "Clear, exact, and logical English used to describe machines, components, diagrams, processes, faults, and technical information." },
-          { title: "Mechatronics (Cơ điện tử)", text: "The synergistic integration of mechanical engineering, electronics, sensors, computing/programming, and control to create intelligent systems." },
-          { title: "System Thinking (Tư duy vòng lặp)", text: "SENSE (Sensor measures) → DECIDE (Controller processes) → ACT (Actuator + Mechanism moves) → MEASURE AGAIN (Feedback returns)." }
+          { title: "Technical English (Trang 4)", text: "Clear, exact and logical English used to describe machines, components, diagrams, processes, faults and technical information." },
+          { title: "Mechatronics (Trang 4)", text: "Integration of mechanical engineering, electronics, sensors, computing/programming and control to create intelligent systems." },
+          { title: "System Thinking (Trang 4)", text: "Sensor = measures | Controller = decides | Actuator = acts | Mechanical system = receives motion/force | Feedback = returns the measured result." }
+        ],
+        examFocusList: [
+          "Define Mechatronics (Định nghĩa Cơ điện tử).",
+          "Explain why integration matters (Giải thích tầm quan trọng của tích hợp đa ngành).",
+          "Identify system blocks (Nhận diện 5 khối chính trong sơ đồ).",
+          "Explain feedback (Giải thích bản chất tín hiệu hồi tiếp).",
+          "Use relative clauses (Sử dụng chính xác who, which, that, whose, where, when).",
+          "Describe one mechatronic system (Viết đoạn văn mô tả một hệ thống cơ điện tử)."
         ],
         conceptExample: {
-          title: "Ví dụ điển hình: Automatic Sliding Door (Cửa trượt tự động - Trang 6 PDF)",
+          title: "Unit 1 Concept Review — Automatic Door Example (Trang 6 PDF)",
           rows: [
-            { part: "Sensor (Cảm biến)", ex: "Proximity / motion sensor", role: "Detects a person approaching the door (Phát hiện người đến gần)." },
-            { part: "Controller (Bộ điều khiển)", ex: "MCU / PLC / door controller", role: "Decides when to open, hold, and close (Quyết định mở, giữ, đóng)." },
-            { part: "Actuator (Cơ cấu chấp hành)", ex: "Electric motor", role: "Produces rotary motion (Tạo chuyển động quay)." },
-            { part: "Mechanism (Cơ cấu truyền động)", ex: "Belt / gear / sliding rail", role: "Transfers rotary motion to linear door motion (Truyền động cho cửa)." },
-            { part: "Feedback / Limit (Hồi tiếp)", ex: "Position / limit switch", role: "Stops motion at the correct open/close position (Báo vị trí dừng)." }
+            { part: "Sensor", ex: "Proximity / motion sensor", role: "Detects a person approaching the door (Phát hiện người đang tiến đến gần cửa)." },
+            { part: "Controller", ex: "MCU / PLC / door controller", role: "Decides when to open, hold, and close (Quyết định thời điểm mở, giữ và đóng cửa)." },
+            { part: "Actuator", ex: "Electric motor", role: "Produces rotary motion (Tạo ra chuyển động quay)." },
+            { part: "Mechanism", ex: "Belt / gear / sliding door", role: "Transfers motion to the door (Truyền chuyển động quay thành chuyển động trượt của cửa)." },
+            { part: "Feedback / limit", ex: "Position or limit information", role: "Stops motion at the correct position (Dừng chuyển động tại đúng vị trí mở/đóng)." }
           ],
+          goodExplanation: "\"The sensor detects a person and sends a signal to the controller. The controller decides to open the door and sends a command to the motor. The motor moves the door mechanism. Position feedback helps the system stop safely.\"",
           warnings: [
-            "The sensor does NOT decide (Cảm biến chỉ đo, không ra quyết định).",
-            "The controller does NOT create high mechanical force (Bộ điều khiển chỉ xuất tín hiệu, không tự kéo cửa).",
-            "The actuator does NOT measure the environment (Động cơ không đo môi trường).",
-            "Feedback is NOT an extra action — it is information about the actual result (Hồi tiếp là thông tin kết quả thực tế)."
+            "The sensor does NOT decide (Cảm biến không ra quyết định).",
+            "The controller does NOT create high mechanical force (Bộ điều khiển không tạo lực cơ học lớn).",
+            "The actuator does NOT measure the environment (Cơ cấu chấp hành không đo môi trường).",
+            "Feedback is NOT a separate 'extra' action — it is information about the actual result (Hồi tiếp không phải hành động phụ tách rời mà là thông tin về kết quả thực tế)."
           ]
         },
         grammar: {
-          title: "Language Focus: Relative Clauses (Mệnh đề quan hệ - Trang 7 PDF)",
-          tip: "Dùng để định nghĩa thiết bị, người vận hành, vị trí, thời gian và sự sở hữu trong kỹ thuật. Lưu ý: dùng 'whose' cho sở hữu (a motor whose shaft is bent), không dùng 'where' cho vật nếu không chỉ địa điểm.",
+          title: "Language Focus: Relative Clauses (Trang 7 PDF)",
+          tip: "EXAM TIP: Use 'whose' for possession ('a robot whose joints were calibrated...'). COMMON ERROR: Do not use 'where' for a thing or 'whose' for a place unless possession is intended.",
           table: [
-            { word: "who", use: "People (Con người)", ex: "The engineer who installed the PLC tested it." },
-            { word: "which", use: "Things (Vật / Thiết bị)", ex: "The sensor which measures pressure is damaged." },
-            { word: "that", use: "People or Things", ex: "A device that measures distance is an ultrasonic sensor." },
-            { word: "whose", use: "Possession (Sở hữu)", ex: "A motor whose shaft is bent may vibrate." },
-            { word: "where", use: "Places (Địa điểm)", ex: "The workshop where we assemble robots must be clean." },
-            { word: "when", use: "Time (Thời gian)", ex: "The moment when the sensor detects an object is recorded." }
+            { word: "who", use: "people (người)", ex: "The engineer who installed the PLC tested it." },
+            { word: "which", use: "things (vật/thiết bị)", ex: "The sensor which measures pressure is damaged." },
+            { word: "that", use: "people or things (người hoặc vật)", ex: "A device that measures distance is an ultrasonic sensor." },
+            { word: "whose", use: "possession (sở hữu)", ex: "A motor whose shaft is bent may vibrate." },
+            { word: "where", use: "places (nơi chốn)", ex: "The workshop where we assemble robots must be clean." },
+            { word: "when", use: "time (thời gian)", ex: "The moment when the sensor detects an object is recorded." }
           ]
         },
         writing: {
-          taskTitle: "Describe a Mechatronic System (Mô tả một hệ thống Cơ điện tử)",
+          taskTitle: "Unit 1 Writing Model — Describe a Mechatronic System (Trang 8 PDF)",
           orderTip: "PURPOSE → SENSOR → CONTROLLER → ACTUATOR → MECHANISM → FEEDBACK → RESULT",
           template: [
-            "1. System name / purpose (Tên hệ thống & mục đích sử dụng)",
-            "2. Main sensor(s) (Cảm biến chính đo đại lượng gì)",
-            "3. Controller (Bộ điều khiển nhận tín hiệu & ra quyết định gì)",
-            "4. Actuator(s) (Cơ cấu chấp hành nhận lệnh & tạo chuyển động gì)",
-            "5. Mechanical action (Cơ cấu cơ khí truyền chuyển động ra sao)",
-            "6. Feedback (Tín hiệu hồi tiếp giúp dừng/điều chỉnh chính xác thế nào)",
-            "7. Operating sequence (Trình tự hoạt động khép kín)",
-            "8. One advantage / application (Ưu điểm & ứng dụng thực tế)"
+            "1. System name / purpose (Tên hệ thống / mục đích)",
+            "2. Main sensor(s) (Cảm biến chính)",
+            "3. Controller (Bộ điều khiển)",
+            "4. Actuator(s) (Cơ cấu chấp hành)",
+            "5. Mechanical action (Tác động cơ khí)",
+            "6. Feedback (Hồi tiếp)",
+            "7. Operating sequence (Trình tự vận hành)",
+            "8. One advantage / application (Một ưu điểm / ứng dụng)"
           ],
-          keywords: ["mechatronic system", "sensor", "detects", "signal", "controller", "command", "actuator", "motor", "mechanism", "feedback", "position"],
-          modelTitle: "Model Answer: Automatic Sliding Door",
+          keywords: ["mechatronic system", "proximity sensor", "detects", "signal", "door controller", "control command", "electric motor", "actuator", "mechanism", "feedback", "position"],
+          modelTitle: "Model Answer — Automatic Door (Trang 8 PDF)",
           modelEn: "An automatic sliding door is a simple mechatronic system used in buildings and public areas. A proximity sensor detects a person near the entrance and sends a signal to the door controller. The controller processes the input and decides whether the door should open. It then sends a control command to an electric motor. The motor acts as the actuator and drives a belt or gear mechanism that moves the door. Position or limit feedback tells the controller when the door has reached the required position. When the doorway is clear, the controller closes the door safely. This system combines sensing, control, actuation, mechanical motion, and feedback to provide convenient and reliable operation.",
-          modelVn: "Cửa trượt tự động là một hệ thống cơ điện tử đơn giản được sử dụng trong các tòa nhà và khu vực công cộng. Cảm biến tiệm cận phát hiện người ở gần lối vào và gửi tín hiệu đến bộ điều khiển cửa. Bộ điều khiển xử lý đầu vào và quyết định xem cửa có nên mở hay không. Sau đó, nó gửi lệnh điều khiển đến động cơ điện. Động cơ đóng vai trò là cơ cấu chấp hành và dẫn động cơ cấu đai hoặc bánh răng để di chuyển cánh cửa. Tín hiệu hồi tiếp vị trí hoặc công tắc hành trình báo cho bộ điều khiển biết khi nào cửa đã đạt đến vị trí yêu cầu. Khi lối đi thông thoáng, bộ điều khiển sẽ đóng cửa một cách an toàn. Hệ thống này kết hợp cảm biến, điều khiển, truyền động, chuyển động cơ khí và hồi tiếp để mang lại hoạt động thuận tiện và đáng tin cậy."
+          modelVn: "Cửa trượt tự động là một hệ thống cơ điện tử đơn giản được sử dụng trong các tòa nhà và khu vực công cộng. Cảm biến tiệm cận phát hiện một người ở gần lối vào và gửi tín hiệu đến bộ điều khiển cửa. Bộ điều khiển xử lý tín hiệu đầu vào và quyết định xem cửa có nên mở hay không. Sau đó, nó gửi một lệnh điều khiển đến động cơ điện. Động cơ đóng vai trò là cơ cấu chấp hành và dẫn động cơ cấu đai hoặc bánh răng để di chuyển cánh cửa. Tín hiệu hồi tiếp vị trí hoặc giới hạn báo cho bộ điều khiển biết khi nào cửa đã đạt đến vị trí yêu cầu. Khi lối đi thông thoáng, bộ điều khiển sẽ đóng cửa một cách an toàn. Hệ thống này kết hợp cảm biến, điều khiển, truyền động, chuyển động cơ khí và hồi tiếp để mang lại sự vận hành thuận tiện và đáng tin cậy."
         },
         exercises: [
           // Nhóm 1: 10 câu Relative Clauses từ AVKT.pdf (7/9 Unit 1)
@@ -420,7 +441,7 @@
               "Belt, gear, and sliding rail"
             ],
             correct: 3,
-            explanation: "Electric motor là Actuator (tạo chuyển động quay), còn Belt/gear/sliding rail là Mechanism (truyền chuyển động sang cửa trượt)."
+            explanation: "Electric motor là Actuator (tạo chuyển động quay), còn Belt/gear/sliding rail là Mechanism (truyền chuyển động cho cửa trượt)."
           },
           {
             id: "u1_mcq4", topic: "Lý thuyết & Sơ đồ Unit 1", type: "mcq", source: "Review for Final (Trang 6)",
@@ -468,7 +489,7 @@
             explanation: "Trình tự viết chuẩn trang 8 PDF: PURPOSE → SENSOR → CONTROLLER → ACTUATOR → MECHANISM → FEEDBACK → RESULT."
           },
           {
-            id: "u1_mcq9", topic: "Lý thuyết & Sơ đồ Unit 1", type: "mcq", source: "Review for Final (Trang 3)",
+            id: "u1_mcq9", topic: "Lý thuyết & Sơ đồ Unit 1", type: "mcq", source: "Review for Final (Trang 4)",
             prompt: "What is 'Technical English' according to Unit 1?",
             options: [
               "Poetic and emotional English used in literature.",
@@ -477,10 +498,10 @@
               "A programming syntax for PLCs."
             ],
             correct: 1,
-            explanation: "Technical English (Trang 3 PDF) là tiếng Anh rõ ràng, chính xác và logic dùng để mô tả máy móc, linh kiện, sơ đồ, quy trình và sự cố kỹ thuật."
+            explanation: "Technical English (Trang 4 PDF) là tiếng Anh rõ ràng, chính xác và logic dùng để mô tả máy móc, linh kiện, sơ đồ, quy trình và sự cố kỹ thuật."
           },
           {
-            id: "u1_mcq10", topic: "Lý thuyết & Sơ đồ Unit 1", type: "mcq", source: "Review for Final (Trang 3)",
+            id: "u1_mcq10", topic: "Lý thuyết & Sơ đồ Unit 1", type: "mcq", source: "Review for Final (Trang 4)",
             prompt: "Why does Mechatronics matter in modern engineering products (such as EVs, CNC machines, and 3D printers)?",
             options: [
               "Because it eliminates the need for mechanical parts completely.",
@@ -558,58 +579,61 @@
 
       2: {
         id: 2,
-        title: "Unit 2: Mechanical Components",
+        title: "Unit 2: Mechanical Components (Trang 9–14)",
         shortTitle: "Unit 2: Mechanical Parts",
-        subtitle: "Chi tiết máy cơ bản (Fasteners, Gears, Bearings, Springs, Belts & Pulleys), Mô tả hình dạng/vật liệu/vị trí/chức năng",
+        subtitle: "5 nhóm chi tiết máy cơ bản, Phân loại Gears & Bearings, Đường truyền động cơ khí & Ngôn ngữ mô tả chi tiết máy",
         color: "gray",
         coreIdea: "Identify basic machine elements, explain what they do, compare them, and describe their shape, material, location, and function.",
-        whyMatters: "Every mechatronic system relies on mechanical mechanisms to support loads, reduce friction, store energy, and transfer or modify motion.",
+        whyMatters: "Selection depends on the engineering need: SUPPORT? (Bearings) STORE FORCE? (Springs) TRANSMIT MOTION? (Gears / Belts & Pulleys) JOIN PARTS? (Fasteners).",
         definitions: [
-          { title: "Fasteners (Chi tiết lắp xiết)", text: "Bolts, nuts, screws, washers. Purpose: join parts securely (often removable). Washers spread load and protect surfaces." },
-          { title: "Gears (Bánh răng)", text: "Transmit rotary motion and torque between shafts. Types: Spur (straight teeth), Helical (smoother/quieter), Bevel (90° intersecting shafts), Worm (high speed reduction & high torque)." },
-          { title: "Bearings (Ổ đỡ / Vòng bi)", text: "Support rotating shafts and reduce friction. Types: Ball bearing (general radial + axial), Roller bearing (higher radial load), Plain bearing (sliding surface). Parts: inner race, outer race, balls/rollers, cage." },
-          { title: "Springs (Lò xo)", text: "Store mechanical energy and produce force when compressed, stretched, bent, or twisted (return parts, absorb shock, maintain contact)." },
-          { title: "Belts & Pulleys (Đai & Puli)", text: "Transfer motion between separated shafts using friction. Quieter, lower cost, longer distance, but may stretch or slip (needs correct tension)." }
+          { title: "Fasteners (Trang 10)", text: "Purpose: join parts securely. Common types: bolt, nut, screw, washer. Key ideas: thread, head, shank, clamp force, tightening/loosening, removable connection. Washer: spreads load and protects surfaces." },
+          { title: "Gears (Trang 10)", text: "Transmit rotary motion and torque between shafts. Types: Spur (simple straight teeth), Helical (smoother/quieter), Bevel (90° motion between intersecting shafts), Worm (high speed reduction & high torque)." },
+          { title: "Bearings, Springs & Belts (Trang 11)", text: "Bearings: Ball (radial + some axial), Roller (higher radial load), Plain (sliding); parts: inner race, outer race, balls/rollers, cage + lubrication. Springs: store mechanical energy. Belts & pulleys: friction drive, quiet/long distance, may stretch/slip (need tension)." }
+        ],
+        examFocusList: [
+          "Function, location, shape, material, comparison, application (Chức năng, vị trí, hình dạng, vật liệu, so sánh, ứng dụng).",
+          "Key Vocab: shaft, torque, friction, lubrication, load, teeth, race, tension, transmission.",
+          "Do not say 'gear = makes motion' — say what it transmits or changes: speed, direction, and torque.",
+          "Distinguish Actuator (creates motion) vs Mechanism (transfers or modifies motion)."
         ],
         comparisonTable: {
-          headers: ["Engineering Need (Yêu cầu kỹ thuật)", "Selected Component (Chi tiết phù hợp)", "Key Reason (Lý do kỹ thuật)"],
+          headers: ["Component (Trang 9)", "Main Function (Chức năng chính)", "Typical Examples / Engineering Notes"],
           rows: [
-            ["Removable joining of parts", "Fasteners (Bolt, nut, screw, washer)", "Creates strong, clamp-force removable connections."],
-            ["Change speed, direction, or torque accurately", "Gears (Spur, Helical, Bevel, Worm)", "Positive toothed engagement with exact gear ratio."],
-            ["Change direction of rotation by 90°", "Bevel gear (Bánh răng côn)", "Transmits motion between intersecting shafts."],
-            ["Large speed reduction & high torque", "Worm gear (Trục vít - bánh vít)", "High reduction ratio in a compact space."],
-            ["Support rotating shaft & reduce friction", "Bearing (Ball / Roller / Plain)", "Allows smooth rotation and reduces wear with lubrication."],
-            ["Transfer motion between far-apart shafts", "Belts & Pulleys (Đai & Puli)", "Flexible, quiet, long-distance transmission."]
+            ["Fasteners", "Join parts together", "Bolts, nuts, screws, washers; often removable; washer spreads load."],
+            ["Gears", "Transmit rotary motion and torque", "Can change speed, direction, torque (Spur, Helical, Bevel 90°, Worm)."],
+            ["Bearings", "Support shafts and reduce friction", "Motors, fans, wheels, gearboxes (Ball, Roller, Plain; needs lubrication)."],
+            ["Springs", "Store mechanical energy / provide force", "Return parts, absorb shock, maintain contact (switches, valves, suspension)."],
+            ["Belts & pulleys", "Transfer motion between separated shafts", "Quiet, flexible, long-distance transmission; may slip if tension is wrong."]
           ]
         },
         grammar: {
-          title: "Language Focus: Describing Shape, Material, Location & Function (Trang 13 PDF)",
-          tip: "Phân biệt 'made of' (vật liệu giữ nguyên bản chất: made of steel) và 'made from' (vật liệu bị biến đổi hóa học/cấu trúc: plastic is made from oil).",
+          title: "Language Focus: Describing a Mechanical Part (Trang 13 PDF)",
+          tip: "Phân biệt vật liệu: 'made of' = vật liệu gốc vẫn nhận dạng được ('The shaft is made of steel.') vs 'made from' = vật liệu đã biến đổi ('Plastic is made from oil.').",
           table: [
-            { word: "Shape & Size", use: "circular, cylindrical, rectangular, toothed, threaded", ex: "It has a cylindrical shape. Its diameter is 20 mm." },
-            { word: "Material", use: "made of (vật liệu gốc) / made from (chế biến từ)", ex: "The shaft is made of hardened steel." },
-            { word: "Location", use: "mounted on, inside, between, under", ex: "The inner race is fitted on the shaft; the washer is under the nut." },
+            { word: "Shape & Size", use: "circular, cylindrical, rectangular, toothed, threaded", ex: "It has a cylindrical shape. Its diameter is ..." },
+            { word: "Material", use: "made of (vật liệu gốc) vs made from (biến đổi)", ex: "The shaft is made of steel. / Plastic is made from oil." },
+            { word: "Location", use: "mounted on, inside, between, under", ex: "mounted on the shaft / inside the housing / under the bolt head." },
             { word: "is used to + V", use: "Chức năng chính", ex: "A bearing is used to support a rotating shaft." },
-            { word: "allows X to + V", use: "Cho phép thực hiện", ex: "The bearing allows the shaft to rotate smoothly." },
-            { word: "prevents X from + V-ing", use: "Ngăn chặn hư hỏng", ex: "A washer helps prevent the surface from being damaged." }
+            { word: "allows + noun + to + V", use: "Cho phép thực hiện", ex: "The bearing allows the shaft to rotate smoothly." },
+            { word: "prevents + noun + from + V-ing", use: "Ngăn ngừa hư hỏng", ex: "A washer helps prevent the surface from being damaged." }
           ]
         },
         writing: {
-          taskTitle: "Describe a Mechanical Component (Mô tả một chi tiết cơ khí)",
+          taskTitle: "Unit 2 Writing Model — Describe a Mechanical Component (Trang 14 PDF)",
           orderTip: "WHAT IT IS + WHAT IT LOOKS LIKE + WHAT IT IS MADE OF + WHERE IT IS + WHAT IT DOES",
           template: [
-            "1. Component name & category (Tên chi tiết & loại chi tiết máy)",
-            "2. Shape / size / sub-parts (Hình dạng, kích thước, các bộ phận cấu thành)",
-            "3. Material (Vật liệu chế tạo - made of)",
+            "1. Component name (Tên chi tiết)",
+            "2. Shape / size (Hình dạng / kích thước)",
+            "3. Material (Vật liệu chế tạo)",
             "4. Location in system (Vị trí lắp đặt trong hệ thống)",
-            "5. Main function (Chức năng chính: reduce friction, transmit torque...)",
-            "6. Extra features / maintenance (Bôi trơn, lực căng, bảo dưỡng)",
-            "7. Application & failure effect (Ứng dụng & hậu quả nếu hỏng)"
+            "5. Main function (Chức năng chính)",
+            "6. Extra features (Đặc điểm bổ sung: bôi trơn, vòng cách...)",
+            "7. Application & Failure effect (Ứng dụng & hậu quả khi mòn/thiếu bôi trơn)"
           ],
-          keywords: ["mechanical component", "circular shape", "inner race", "outer race", "hardened steel", "shaft", "housing", "reduce friction", "lubrication", "wear"],
-          modelTitle: "Model Answer: Ball Bearing",
+          keywords: ["ball bearing", "mechanical component", "circular shape", "inner race", "outer race", "hardened steel", "shaft", "housing", "reduce friction", "lubrication"],
+          modelTitle: "Model Answer — Ball Bearing (Trang 14 PDF)",
           modelEn: "A ball bearing is a mechanical component used to support a rotating shaft. It has a circular shape and contains an inner race, an outer race, a cage, and several steel balls. It is usually made of hardened steel. The inner race is fitted on the shaft, while the outer race is mounted inside the housing. Its main function is to reduce friction and allow smooth rotation. Lubrication helps reduce wear between the moving surfaces. Ball bearings are commonly used in motors, fans, wheels, pumps, and gearboxes. If a bearing becomes worn or poorly lubricated, friction, noise, and vibration may increase.",
-          modelVn: "Ổ bi (vòng bi cầu) là một chi tiết cơ khí được dùng để đỡ trục quay. Nó có hình dạng tròn và bao gồm một vòng trong, một vòng ngoài, vòng cách và nhiều viên bi thép. Nó thường được làm bằng thép tôi cứng. Vòng trong được lắp trên trục, trong khi vòng ngoài được lắp bên trong vỏ ổ đỡ. Chức năng chính của nó là giảm ma sát và cho phép trục quay trơn tru. Việc bôi trơn giúp giảm mài mòn giữa các bề mặt chuyển động. Ổ bi thường được sử dụng trong động cơ, quạt, bánh xe, máy bơm và hộp số. Nếu ổ bi bị mòn hoặc bôi trơn kém, ma sát, tiếng ồn và độ rung có thể tăng lên."
+          modelVn: "Ổ bi là một chi tiết cơ khí được sử dụng để đỡ một trục quay. Nó có hình dạng tròn và bao gồm một vòng trong, một vòng ngoài, một vòng cách và nhiều viên bi thép. Nó thường được làm bằng thép tôi cứng. Vòng trong được lắp khít trên trục, trong khi vòng ngoài được lắp bên trong vỏ ổ đỡ. Chức năng chính của nó là giảm ma sát và cho phép quay trơn tru. Việc bôi trơn giúp giảm sự mài mòn giữa các bề mặt chuyển động. Ổ bi thường được sử dụng trong động cơ, quạt, bánh xe, máy bơm và hộp số. Nếu ổ bi bị mòn hoặc bôi trơn kém, ma sát, tiếng ồn và độ rung có thể tăng lên."
         },
         exercises: [
           // Bài 2.1 (10 items)
@@ -759,51 +783,57 @@
 
       3: {
         id: 3,
-        title: "Unit 3: Actuators & Motion",
+        title: "Unit 3: Actuators & Motion (Trang 15–20)",
         shortTitle: "Unit 3: Actuators",
-        subtitle: "Cơ cấu chấp hành Điện (DC, Stepper, Servo, Solenoid) & Truyền động Chất lưu (Pneumatic vs Hydraulic)",
+        subtitle: "3 họ cơ cấu chấp hành, So sánh 4 loại Electric Actuators, Pneumatic vs Hydraulic & Tách biệt luồng điều khiển và năng lượng",
         color: "orange",
-        coreIdea: "Actuators convert electrical, pneumatic, or hydraulic energy into mechanical motion or force. Choose the type based on motion, force, speed, precision, and power source.",
-        whyMatters: "Without actuators, a controller's decision remains only an electrical signal and cannot move or manipulate the physical world.",
+        coreIdea: "Actuators convert electrical, pneumatic, hydraulic, or other energy into motion or force. Choose the type based on motion, force, speed, precision, and power source.",
+        whyMatters: "Actuator = creates motion/force. Mechanism = transfers or changes that motion. Never draw a motor as if the controller directly supplies motor power.",
         definitions: [
-          { title: "Actuator vs Mechanism", text: "Actuator = creates motion/force from energy. Mechanism = transfers or modifies that motion to the load." },
-          { title: "Linear vs Rotary Motion", text: "Linear: straight-line movement (extend/retract, stroke, displacement). Rotary: circular movement (rotate, angular speed, RPM, direction)." },
-          { title: "Control Signal vs Power Source", text: "Controller sends low-power control signal → Driver/Valve acts as interface → Power/Air/Hydraulic source supplies energy → Actuator moves Load." }
+          { title: "Actuator Definition (Trang 15)", text: "Device/component that converts electrical, pneumatic, hydraulic, or other energy into mechanical motion or force." },
+          { title: "Motion & Performance (Trang 15)", text: "Linear: extend/retract, stroke, displacement. Rotary: rotate, angular speed, RPM, direction. Performance metrics: force/torque, speed, response time, precision, position, velocity, load." },
+          { title: "Key Distinction (Trang 18)", text: "Controller = information/command | Driver/valve = interface that controls energy | Actuator = converts energy into mechanical motion or force." }
+        ],
+        examFocusList: [
+          "3 Actuator families: Electric (electrical power), Pneumatic (compressed air), Hydraulic (pressurized liquid).",
+          "4 Electrical Actuators: DC motor vs Stepper motor vs Servo motor vs Solenoid (Trang 16).",
+          "Pneumatic Clue: fast, clean, repeated motion, moderate force. Hydraulic Clue: very high force, heavy-duty load, industrial machinery (Trang 17).",
+          "Selection factors: Motion (linear/rotary), Performance (force/torque, speed, precision), Environment/energy."
         ],
         comparisonTable: {
-          headers: ["Actuator Type", "Motion & Control", "Advantage", "Limitation", "Typical Use"],
+          headers: ["Device / System (Trang 16–17)", "Motion / Working Fluid", "Advantage (Ưu điểm)", "Limitation (Hạn chế)", "Typical Use (Ứng dụng)"],
           rows: [
-            ["DC Motor", "Continuous rotary; voltage / PWM", "Simple, fast, low cost", "Needs feedback for precise position", "Fans, pumps, wheels, conveyors"],
-            ["Stepper Motor", "Discrete steps (open-loop pulses)", "Easy positioning without complex feedback", "Can miss steps under heavy load", "3D printers, CNC machines, prototypes"],
-            ["Servo Motor", "Closed-loop position control (PWM)", "High precision and repeatability", "More complex and expensive", "Robot arms, camera gimbals, automation"],
-            ["Solenoid", "Short linear push/pull", "Simple, very fast on/off action", "Limited stroke length", "Electronic locks, valves, relays"],
-            ["Pneumatic Cylinder", "Linear (compressed air + valve)", "Fast, clean, good for repeated cycles", "Medium force; air is compressible", "Packaging, clamps, gates, sorting"],
-            ["Hydraulic Actuator", "Linear or rotary (pressurized oil)", "Very high force for heavy loads", "Possible oil leakage; more maintenance", "Presses, excavators, lifting machinery"]
+            ["DC motor", "Continuous rotary; voltage/PWM", "Simple, fast, low cost", "Needs feedback for precise position", "Fans, pumps, wheels, conveyors"],
+            ["Stepper motor", "Discrete steps", "Easy positioning", "Can miss steps under load", "3D printers, CNC, prototypes"],
+            ["Servo motor", "Closed-loop position control", "High precision & repeatability", "More complex / expensive", "Robot arms, gimbals, automation"],
+            ["Solenoid", "Short linear push/pull", "Simple fast action", "Limited stroke", "Locks, valves, relays"],
+            ["Pneumatic", "Compressed air (usually linear)", "Fast, clean, good for repeated cycles", "Medium force", "Packaging, clamps, gates, valves"],
+            ["Hydraulic", "Pressurized liquid (linear/rotary)", "Very high force, controlled heavy motion", "Possible oil leakage / more maintenance", "Presses, excavators, lifting, heavy machines"]
           ]
         },
         grammar: {
-          title: "Language Focus: Functions, Motion & Selection Patterns (Trang 19 PDF)",
-          tip: "Luôn nêu rõ dạng năng lượng đầu vào ('converts electrical energy / air pressure into...') và tín hiệu điều khiển ('controlled by PWM / a valve').",
+          title: "Language Focus: Functions, Motion & Selection (Trang 19 PDF)",
+          tip: "Khi trả lời câu hỏi chọn Actuator, hãy đối chiếu 3 yếu tố: Motion (tịnh tiến hay quay?), Performance (lực/mô-men, tốc độ, độ chính xác?), Environment/Energy (điện, khí nén sạch hay thủy lực tải nặng?).",
           table: [
-            { word: "be used to + V", use: "Mục đích sử dụng", ex: "A servo motor is used to control position." },
-            { word: "convert A into B", use: "Chuyển đổi năng lượng", ex: "A motor converts electrical energy into rotary motion." },
-            { word: "When + clause", use: "Điều kiện kích hoạt", ex: "When air enters, the cylinder extends." },
-            { word: "controlled by + N", use: "Phương thức điều khiển", ex: "A pneumatic cylinder is controlled by a valve." }
+            { word: "BE USED TO + VERB", use: "Mục đích sử dụng", ex: "A servo motor is used to control position. / A pneumatic cylinder is used to push a workpiece." },
+            { word: "CONVERT ... INTO ...", use: "Chuyển hóa năng lượng", ex: "A motor converts electrical energy into rotary motion. / A cylinder converts air pressure into linear motion." },
+            { word: "WHEN ...", use: "Điều kiện kích hoạt", ex: "When voltage is applied, the motor rotates. / When air enters, the cylinder extends." },
+            { word: "CONTROLLED BY ...", use: "Phương thức điều khiển", ex: "A servo is controlled by PWM. / A pneumatic cylinder is controlled by a valve." }
           ]
         },
         writing: {
-          taskTitle: "Describe an Actuator (Mô tả một cơ cấu chấp hành)",
+          taskTitle: "Unit 3 Writing Model — Describe an Actuator (Trang 20 PDF)",
           orderTip: "TYPE → ENERGY → MOTION → CONTROL → APPLICATION → ADVANTAGE / LIMITATION",
           template: [
-            "1. Actuator type & category (Tên & nhóm: điện, khí nén, thủy lực)",
-            "2. Motion type & energy source (Chuyển động quay/tịnh tiến & nguồn năng lượng)",
-            "3. Control signal / valve (Tín hiệu PWM, xung bước hay van điều khiển)",
-            "4. Feedback mechanism (Nếu là Servo thì có cảm biến hồi tiếp vị trí)",
-            "5. Common applications (Ứng dụng điển hình)",
-            "6. Advantage & Limitation (Ưu điểm nổi bật & nhược điểm/hạn chế)"
+            "1. Actuator type (Loại cơ cấu chấp hành)",
+            "2. Motion type & Power source (Dạng chuyển động & nguồn năng lượng)",
+            "3. Control signal / valve & Feedback (Tín hiệu điều khiển & cảm biến hồi tiếp nếu có)",
+            "4. Main function (Chức năng chính)",
+            "5. Application (Ứng dụng phổ biến)",
+            "6. Advantage & Limitation (Ưu điểm & hạn chế)"
           ],
-          keywords: ["electrical actuator", "position control", "rotary motion", "electrical energy", "control command", "PWM", "feedback sensor", "robot joints", "precision", "expensive"],
-          modelTitle: "Model Answer: Servo Motor",
+          keywords: ["electrical actuator", "position control", "rotary motion", "electrical energy", "control command", "PWM", "feedback sensor", "robot joints", "precision", "more expensive"],
+          modelTitle: "Model Answer — Servo Motor (Trang 20 PDF)",
           modelEn: "A servo motor is an electrical actuator used for accurate position control. It produces rotary motion and is powered by electrical energy. The servo receives a control command, often in the form of a PWM or position signal, through its control electronics. A feedback sensor measures the actual shaft position so that the controller can correct any error. Servo motors are commonly used in robot joints, camera gimbals, and automated positioning systems. One major advantage is high precision and repeatability. However, a servo system is more complex and usually more expensive than a simple DC motor. It is selected when the application requires controlled position rather than only continuous rotation.",
           modelVn: "Động cơ servo là một cơ cấu chấp hành điện được sử dụng để điều khiển vị trí chính xác. Nó tạo ra chuyển động quay và được cấp nguồn bởi năng lượng điện. Servo nhận lệnh điều khiển, thường dưới dạng tín hiệu PWM hoặc tín hiệu vị trí, thông qua mạch điện tử điều khiển của nó. Một cảm biến hồi tiếp đo vị trí trục thực tế để bộ điều khiển có thể hiệu chỉnh bất kỳ sai số nào. Động cơ servo thường được sử dụng trong các khớp robot, gimbal máy ảnh và hệ thống định vị tự động. Một ưu điểm lớn là độ chính xác và độ lặp lại cao. Tuy nhiên, hệ thống servo phức tạp hơn và thường đắt hơn so với động cơ DC đơn giản. Nó được chọn khi ứng dụng yêu cầu kiểm soát vị trí thay vì chỉ quay liên tục."
         },
@@ -819,7 +849,7 @@
           { id: "u3_8", topic: "Bài tập AVKT.pdf (19/9 Unit 3)", type: "select", source: "AVKT.pdf (Unit 3 - Câu 8)", prompt: "Complete: 'A stepper motor moves in small _____.'", options: ["rotate", "linear", "lift", "rotates", "extends", "control", "steps", "rotation"], correct: "steps", explanation: "Động cơ bước di chuyển theo từng bước nhỏ rời rạc (small steps)." },
           { id: "u3_9", topic: "Bài tập AVKT.pdf (19/9 Unit 3)", type: "select", source: "AVKT.pdf (Unit 3 - Câu 9)", prompt: "Complete: 'A DC motor is suitable for continuous _____.'", options: ["rotate", "linear", "lift", "rotates", "extends", "control", "steps", "rotation"], correct: "rotation", explanation: "Sau tính từ 'continuous' cần một danh từ: continuous rotation (chuyển động quay liên tục)." },
           { id: "u3_10", topic: "Bài tập AVKT.pdf (19/9 Unit 3)", type: "select", source: "AVKT.pdf (Unit 3 - Câu 10)", prompt: "Complete: 'A bearing may support the shaft that the actuator _____.'", options: ["rotate", "linear", "lift", "rotates", "extends", "control", "steps", "rotation"], correct: "rotates", explanation: "Chủ ngữ 'the actuator' số ít -> động từ 'rotates' (trục mà cơ cấu chấp hành làm quay)." },
-          // 8 câu trắc nghiệm chuyên sâu từ Review for Final.pdf (Trang 15-20)
+          // 16 câu trắc nghiệm chuyên sâu từ Review for Final.pdf (Trang 15-20)
           {
             id: "u3_mcq1", topic: "So sánh & Chọn Actuator (PDF)", type: "mcq", source: "Review for Final (Trang 17)",
             prompt: "Which actuator family is best suited for very high force in heavy-duty industrial machines like excavators and presses?",
@@ -997,55 +1027,61 @@
 
       4: {
         id: 4,
-        title: "Unit 4: Sensors & Measurement",
+        title: "Unit 4: Sensors & Measurement (Trang 21–27)",
         shortTitle: "Unit 4: Sensors",
-        subtitle: "Cảm biến vs Bộ biến đổi (Transducer), Các loại cảm biến, Thông số kỹ thuật (Specs), Tín hiệu Analog/Digital & Hiệu chuẩn",
+        subtitle: "Sensor vs Transducer, 7 nhóm cảm biến, 7 thông số kỹ thuật, Tín hiệu Analog/Digital, Hiệu chuẩn (Calibration) & 8 nguồn sai số",
         color: "emerald",
         coreIdea: "Sensors measure the real world, convert physical conditions into signals, and provide information for monitoring and feedback control.",
-        whyMatters: "Wrong sensor information causes wrong actuator action — measurement quality affects the safety and accuracy of the entire mechatronic system.",
+        whyMatters: "Wrong sensor information can cause wrong actuator action — measurement quality affects the whole system.",
         definitions: [
-          { title: "Sensor vs Transducer", text: "SENSOR: A measurement/input device that detects or measures a physical quantity (temperature, distance, pressure, position, speed). TRANSDUCER: A broader device that converts one form of energy or physical quantity into another (e.g., microphones, speakers, pressure transducers)." },
-          { title: "Analog vs Digital Signals", text: "ANALOG: Changes continuously (0–5 V, 0–10 V, 4–20 mA, resistance); needs ADC for digital CPU. DIGITAL: Clear discrete states or encoded data (ON/OFF, HIGH/LOW, pulses, I²C/SPI)." },
-          { title: "Calibration & Error Sources", text: "CALIBRATION: Compare sensor reading with a known standard → find error → adjust/compensate. Error sources: electrical noise, wrong alignment, dirty surface, loose connection, temperature drift, vibration, wrong range." }
+          { title: "Sensor vs Transducer (Trang 22)", text: "SENSOR: A measurement/input device that detects or measures a physical quantity (temperature, distance, pressure, position, speed, force, motion). TRANSDUCER: A device that converts one form of energy or physical quantity into another (microphones, speakers, pressure transducers)." },
+          { title: "Analog vs Digital Signal (Trang 25)", text: "ANALOG SIGNAL: Changes continuously (0–5 V, 0–10 V, 4–20 mA, resistance change); may need ADC before digital processing. DIGITAL SIGNAL: Clear states or encoded data (ON/OFF, HIGH/LOW, pulse signals, I²C/SPI data)." },
+          { title: "Calibration & 8 Error Sources (Trang 25)", text: "CALIBRATION: Known standard → compare sensor reading → find error → adjust/compensate. 8 ERROR SOURCES: electrical noise, wrong alignment, dirty sensor surface, loose connection, temperature drift, mechanical vibration, wrong sensor range, damaged cable." }
+        ],
+        examFocusList: [
+          "Physical quantities: position, temperature, pressure, distance, speed, force, weight, light, orientation.",
+          "Why sensors matter: Detect objects, Monitor machine condition, Improve accuracy, Support safety, Enable automatic control, Provide feedback.",
+          "Output information: voltage, current, resistance, pulse, ON/OFF, serial data.",
+          "Do not mix specifications from different sensor models. Describe one sensor consistently."
         ],
         comparisonTable: {
-          headers: ["Sensor / Specification", "Measures / Meaning", "Key Technical Detail / Example"],
+          headers: ["Sensor / Specification (Trang 23–24)", "Measures / Meaning", "Important Characteristic / Typical Question"],
           rows: [
-            ["Thermistor / RTD / Thermocouple", "Temperature (Nhiệt độ)", "Thermistor changes resistance; RTD is accurate/stable; Thermocouple has wide range."],
-            ["Inductive vs Capacitive Proximity", "Object detection (Tiệm cận)", "Inductive = metal objects only; Capacitive = plastic, liquid, non-metal & metal."],
-            ["Ultrasonic vs Infrared (IR)", "Distance / Presence (Khoảng cách)", "Ultrasonic uses sound waves (echo time); IR/Photoelectric uses light beams."],
-            ["Encoder / Hall / Potentiometer", "Position / Rotation / Speed", "Common on motor shafts and robot joints (Encoder outputs pulses)."],
-            ["Load Cell / Pressure Sensor", "Force, Weight, Pressure", "Used in weighing scales and pneumatic/hydraulic pipelines."],
-            ["IMU (Accelerometer + Gyroscope)", "Motion / Orientation", "Used in drones and mobile robots for stabilization."],
-            ["Range vs Accuracy vs Resolution", "Key Specifications", "Range = min to max value; Accuracy = closeness to true value; Resolution = smallest detectable change."]
+            ["Thermistor / RTD / Thermocouple", "Temperature", "Thermistor changes resistance; RTD accurate/stable; Thermocouple wide range."],
+            ["Inductive vs Capacitive proximity", "Metal vs Non-metal objects", "Inductive = reliable short-range metal detection; Capacitive = plastic, liquid, other materials."],
+            ["Ultrasonic / IR", "Distance", "Sound-based (echo time) vs light-based distance sensing."],
+            ["Encoder / Hall / Potentiometer", "Position / rotation / speed", "Common for shafts, motors, robot joints."],
+            ["Load cell / Pressure sensor", "Force, weight, pressure", "Used in scales, pneumatic/hydraulic systems."],
+            ["IMU", "Motion / orientation", "Accelerometer + gyroscope; drones and robots."],
+            ["Range & Accuracy", "Min/Max value & Closeness to true value", "Can it measure the required value? How large may the error be?"],
+            ["Resolution, Sensitivity & Response time", "Smallest change, Output/Input ratio, Reaction speed", "Can it detect small changes? How strongly does signal respond? Is it fast enough?"]
           ]
         },
         grammar: {
-          title: "Language Focus: Specifications & Measurement Descriptions (Trang 24-27 PDF)",
-          tip: "Khi viết về cảm biến, đừng chỉ liệt kê con số thông số kỹ thuật — hãy gắn thông số đó với ứng dụng thực tế và điều kiện lắp đặt.",
+          title: "Language Focus: Specifications, Calibration & Feedback (Trang 24–27 PDF)",
+          tip: "Sensor writing should connect SPECIFICATIONS to USE — not just list numbers. Luôn nhấn mạnh: Feedback is information — not power.",
           table: [
-            { word: "Range (Dải đo)", use: "Minimum and maximum value", ex: "Its measuring range is from 2 cm to 400 cm." },
-            { word: "Accuracy (Độ chính xác)", use: "Closeness to the true value", ex: "High accuracy ensures small measurement error." },
-            { word: "Resolution (Độ phân giải)", use: "Smallest meaningful change", ex: "A high-resolution encoder detects tiny angle changes." },
-            { word: "Sensitivity (Độ nhạy)", use: "Output change per input change", ex: "High sensitivity means strong signal response." },
-            { word: "Response time (T/g đáp ứng)", use: "Speed of reaction", ex: "Fast response time is needed for high-speed conveyors." }
+            { word: "Range (Dải đo)", use: "Minimum and maximum measurable value", ex: "A typical module may have a measuring range from a few centimetres to several metres." },
+            { word: "Accuracy (Độ chính xác)", use: "Closeness to the true value", ex: "Sensor accuracy shows how close the reading is to the true value." },
+            { word: "Resolution (Độ phân giải)", use: "Smallest meaningful change detected", ex: "High resolution allows the encoder to detect very small angular changes." },
+            { word: "Calibration (Hiệu chuẩn)", use: "Compare with known standard & adjust", ex: "Calibration makes sensor output match the reference standard more closely." }
           ]
         },
         writing: {
-          taskTitle: "Describe a Sensor (Mô tả một loại cảm biến)",
-          orderTip: "TYPE → MEASURES → PRINCIPLE/OUTPUT → SPECS (RANGE) → APPLICATION → ADVANTAGE/LIMITATION",
+          taskTitle: "Unit 4 Writing Model — Describe a Sensor (Trang 27 PDF)",
+          orderTip: "SENSOR TYPE → MEASURES → PRINCIPLE/OUTPUT → RANGE → APPLICATION → INSTALLATION → ADVANTAGE/LIMITATION",
           template: [
-            "1. Sensor type & physical principle (Tên cảm biến & nguyên lý hoạt động)",
-            "2. What it measures / detects (Đại lượng vật lý cần đo)",
-            "3. Output signal type (Tín hiệu ngõ ra: analog voltage, pulse, digital data)",
-            "4. Key specifications (Dải đo, độ chính xác, thời gian đáp ứng)",
-            "5. Common applications & installation (Ứng dụng & yêu cầu lắp đặt)",
-            "6. One advantage & one limitation (Ưu điểm & hạn chế)"
+            "1. Sensor type (Loại cảm biến)",
+            "2. Measures / detects (Đo lường / phát hiện đại lượng gì)",
+            "3. Output signal (Tín hiệu đầu ra: pulse / digital data / analog)",
+            "4. Measuring range & specs (Dải đo, độ chính xác, thời gian đáp ứng)",
+            "5. Common application & Installation location (Ứng dụng & vị trí lắp đặt)",
+            "6. Advantage / limitation (Ưu điểm & hạn chế)"
           ],
-          keywords: ["ultrasonic sensor", "distance", "sound waves", "pulse", "digital data", "measuring range", "mobile robots", "obstacle detection", "contactless", "angled surfaces"],
-          modelTitle: "Model Answer: Ultrasonic Sensor",
+          keywords: ["ultrasonic sensor", "distance-measuring", "sound waves", "pulse", "digital data", "measuring range", "mobile robots", "obstacle detection", "contactless", "angled surfaces"],
+          modelTitle: "Model Answer — Ultrasonic Sensor (Trang 27 PDF)",
           modelEn: "An ultrasonic sensor is a distance-measuring sensor that uses sound waves to detect nearby objects. It is used to measure the distance between the sensor and a target. The sensor sends an ultrasonic pulse and measures the time required for the echo to return. Its output may be a pulse signal or processed digital data. A typical module may have a measuring range from a few centimetres to several metres, depending on the model. It is commonly used in mobile robots, obstacle detection, and level monitoring. The sensor should be installed with a clear path to the target. One advantage is contactless measurement, while one limitation is that soft or angled surfaces may reduce measurement reliability.",
-          modelVn: "Cảm biến siêu âm là một cảm biến đo khoảng cách sử dụng sóng âm để phát hiện các vật thể ở gần. Nó được dùng để đo khoảng cách giữa cảm biến và mục tiêu. Cảm biến phát ra một xung siêu âm và đo thời gian cần thiết để sóng phản xạ quay trở lại. Ngõ ra của nó có thể là tín hiệu xung hoặc dữ liệu số đã xử lý. Một mô-đun điển hình có thể có dải đo từ vài centimet đến vài mét, tùy thuộc vào model. Nó thường được sử dụng trong robot di động, phát hiện vật cản và giám sát mức chất lỏng. Cảm biến nên được lắp đặt ở nơi có đường truyền thông thoáng tới mục tiêu. Một ưu điểm là đo không tiếp xúc, trong khi một hạn chế là các bề mặt mềm hoặc nghiêng góc có thể làm giảm độ tin cậy của phép đo."
+          modelVn: "Cảm biến siêu âm là một cảm biến đo khoảng cách sử dụng sóng âm để phát hiện các vật thể ở gần. Nó được sử dụng để đo khoảng cách giữa cảm biến và mục tiêu. Cảm biến phát ra một xung siêu âm và đo thời gian cần thiết để sóng phản xạ quay trở lại. Đầu ra của nó có thể là tín hiệu xung hoặc dữ liệu số đã qua xử lý. Một mô-đun điển hình có thể có dải đo từ vài centimet đến vài mét, tùy thuộc vào model. Nó thường được sử dụng trong robot di động, phát hiện vật cản và giám sát mức chất lỏng. Cảm biến nên được lắp đặt với một đường truyền thông thoáng tới mục tiêu. Một ưu điểm là đo không tiếp xúc, trong khi một hạn chế là các bề mặt mềm hoặc đặt nghiêng góc có thể làm giảm độ tin cậy của phép đo."
         },
         exercises: [
           // Bài 4.1 (10 items)
@@ -1070,7 +1106,7 @@
           { id: "u4_2_8", topic: "Bài 4.2 AVKT.pdf (Chọn cảm biến)", type: "mcq", source: "AVKT.pdf (Bài 4.2 - Câu 8)", prompt: "Select the best sensor: 'Detect products passing through a packaging line.'", options: ["Infrared (IR) / Photoelectric sensor", "Thermocouple", "Strain gauge", "Hall sensor"], correct: 0, explanation: "Cảm biến quang điện / hồng ngoại (Photoelectric / IR sensor) phát hiện sản phẩm đi qua dây chuyền đóng gói." },
           { id: "u4_2_9", topic: "Bài 4.2 AVKT.pdf (Chọn cảm biến)", type: "mcq", source: "AVKT.pdf (Bài 4.2 - Câu 9)", prompt: "Select the best sensor: 'Measure moisture in a storage room.'", options: ["Encoder", "Humidity / Capacitive sensor", "Inductive sensor", "Gyroscope"], correct: 1, explanation: "Humidity sensor / Capacitive sensor dùng để đo độ ẩm trong kho lưu trữ." },
           { id: "u4_2_10", topic: "Bài 4.2 AVKT.pdf (Chọn cảm biến)", type: "mcq", source: "AVKT.pdf (Bài 4.2 - Câu 10)", prompt: "Select the best sensor: 'Measure weight on a small platform.'", options: ["Ultrasonic sensor", "Load cell / Strain gauge", "Photoelectric sensor", "Thermistor"], correct: 1, explanation: "Load cell / Strain gauge (Cảm biến lực / đo biến dạng) dùng để đo trọng lượng trên bàn cân." },
-          // 8 câu trắc nghiệm lý thuyết & thông số từ Review for Final.pdf (Trang 21-27)
+          // 16 câu trắc nghiệm lý thuyết & thông số từ Review for Final.pdf (Trang 21-27)
           {
             id: "u4_mcq1", topic: "Thông số & Lý thuyết (PDF)", type: "mcq", source: "Review for Final (Trang 22)",
             prompt: "What is the key distinction between a 'Sensor' and a 'Transducer'?",
@@ -1233,55 +1269,59 @@
 
       5: {
         id: 5,
-        title: "Unit 5: Electronic Components & Circuits",
+        title: "Unit 5: Electronic Components & Circuit Fundamentals (Trang 28–34)",
         shortTitle: "Unit 5: Electronics",
-        subtitle: "Đại lượng điện (V, I, R, P), Linh kiện điện tử cơ bản, Mạch nối tiếp vs Song song, Mạch lái động cơ & Xử lý sự cố",
+        subtitle: "4 đại lượng điện, 8 linh kiện cơ bản, Series vs Parallel, Diode/LED/Transistor/Driver, Sơ đồ mạch & Troubleshooting",
         color: "orange",
-        coreIdea: "Understand basic electrical quantities, how current flows in closed paths, what common components do, and why driver stages separate signal from power.",
-        whyMatters: "Electronics allows sensors, controllers, drivers, and actuators to exchange low-power signals and manage high electrical power safely.",
+        coreIdea: "Understand the basic electrical quantities, how current flows in a circuit, and what common components do.",
+        whyMatters: "Electronics allows sensors, controllers, drivers, and actuators to exchange signals and manage electrical power safely. Always distinguish SIGNAL from POWER.",
         definitions: [
-          { title: "Basic Electrical Quantities", text: "Voltage (V): electrical potential difference driving current. Current (A): flow of electric charge in a closed path. Resistance (Ω): opposition to current flow. Power (W): rate of electrical energy conversion." },
-          { title: "Closed vs Open Circuit", text: "A basic circuit has: Source → Control element → Load → Return. Current flows ONLY when the path is closed; an open switch/broken wire stops current." },
-          { title: "Signal Path vs Power Path", text: "A microcontroller pin cannot drive a motor directly. The MCU sends a low-power control signal; the Transistor / Motor Driver switches higher electrical power from the Power Source to the Motor." }
+          { title: "4 Basic Quantities (Trang 28)", text: "Voltage (V): electrical potential difference that drives current. Current (A): flow of electric charge through a closed path. Resistance (Ω): opposition to current flow. Power (W): rate of electrical energy use or conversion." },
+          { title: "Basic Circuit & Topology (Trang 28, 30)", text: "Basic circuit: Source → control element → load → return (closed path = current flows; open path = current stops). Series ('one chain'): 1 path, same current, voltage divides, 1 fault stops all. Parallel ('several paths'): multiple branches, same voltage, current splits, other branches still work." },
+          { title: "Diode, LED, Transistor & Motor Driver (Trang 31)", text: "Diode: 1-way current, reverse-polarity & flyback protection (orientation matters). LED: emits light, needs correct polarity + series resistor. Transistor: switch or amplifier. Motor driver: power/interface circuit controlled by low-power MCU signal." }
+        ],
+        examFocusList: [
+          "Diagram A (Simple LED Circuit): Which part limits current? (Resistor) What is the load? (LED) What happens when switch opens? (Current stops).",
+          "Diagram B (Controller + Driver + Motor): Which arrow is control information? (Blue: MCU → Driver) Which arrow is electrical power? (Orange: Power Source → Driver → Motor).",
+          "Signal path and power path are different physical jobs even when they interact.",
+          "Troubleshooting table (Trang 33): LED does not light, Motor does not run, Component overheats."
         ],
         comparisonTable: {
-          headers: ["Comparison / Component", "Key Behavior / Function", "Technical Rule / Failure Effect"],
+          headers: ["Component / Fault (Trang 29, 33)", "Main Function / Problem", "Useful Technical Idea / Possible Explanation"],
           rows: [
-            ["Series Circuit (Mạch nối tiếp)", "One current path only; same current through all parts; voltage divides.", "If one part opens, the whole circuit stops."],
-            ["Parallel Circuit (Mạch song song)", "Multiple branches; branches share same supply voltage; current splits.", "One branch can fail while other branches continue working."],
-            ["Resistor & Potentiometer", "Limits current (Resistor) / Varies resistance (Potentiometer).", "Connected in series with LED to prevent excessive current & overheating."],
-            ["Capacitor & Inductor", "Capacitor stores electrical energy (filters/smooths voltage); Inductor stores magnetic energy.", "Capacitor stabilizes noisy DC supply voltages."],
-            ["Diode & LED", "Diode allows one-way current flow; LED emits light.", "Polarity/orientation matters! Reversed diode blocks current."],
-            ["Transistor & Motor Driver", "Semiconductor switch/amplifier; interfaces low-power MCU to high-power load.", "Allows small control signal to switch larger load current."],
-            ["Fuse (Cầu chì)", "Protection device that opens circuit when current is too high.", "Melts/breaks path to protect expensive components."]
+            ["Resistor & Potentiometer", "Limits current / Variable resistance", "Protects components; creates voltage drop / Adjustable input/reference."],
+            ["Capacitor & Inductor", "Stores electrical energy / magnetic energy", "Filters/smooths voltage; timing / Filters and power circuits."],
+            ["Diode & LED", "One-way current flow / Emits light", "Reverse-current protection / Requires correct polarity and current limiting."],
+            ["Transistor & Fuse", "Switch or amplifier / Opens on overcurrent", "Small signal controls larger current / Protection device."],
+            ["Fault: LED does not light", "Troubleshooting (Trang 33)", "Wrong polarity, open circuit, no source voltage, failed LED."],
+            ["Fault: Motor does not run", "Troubleshooting (Trang 33)", "Driver not enabled, loose wire, no power, overloaded motor."],
+            ["Fault: Component overheats", "Troubleshooting (Trang 33)", "Excessive current, wrong rating, poor cooling."]
           ]
         },
         grammar: {
-          title: "Language Focus: Cause & Effect + Troubleshooting (Trang 33 PDF)",
-          tip: "Sử dụng chính xác các từ nối nguyên nhân - kết quả (because, so, therefore, as a result) và câu điều kiện (If / When) khi mô tả lỗi mạch điện.",
+          title: "Language Focus: Function, Cause & Effect, Troubleshooting (Trang 33 PDF)",
+          tip: "Electronic writing should explain CIRCUIT ROLE + CONNECTION + FUNCTION + VALUE + FAILURE EFFECT.",
           table: [
-            { word: "because (bởi vì)", use: "Chỉ nguyên nhân", ex: "The LED burns out because the current is too high." },
-            { word: "so / therefore (vì vậy)", use: "Chỉ kết quả", ex: "The wire is loose, so the motor does not run." },
-            { word: "If / When (Nếu / Khi)", use: "Điều kiện mạch đóng/hở", ex: "If the switch is open, current cannot flow." },
-            { word: "LED does not light", use: "Troubleshooting (Chẩn đoán lỗi)", ex: "Wrong polarity, open circuit, no source voltage, or failed LED." },
-            { word: "Component overheats", use: "Troubleshooting (Quá nhiệt)", ex: "Excessive current, wrong rating, or poor cooling." }
+            { word: "FUNCTION verbs", use: "is used to / prevents / switches / allows", ex: "A resistor is used to limit current. / A diode prevents reverse current." },
+            { word: "CAUSE → EFFECT", use: "because, so, therefore, as a result", ex: "The wire is loose, so the motor does not run. / Resistance increases; therefore, current decreases." },
+            { word: "IF / WHEN", use: "Operating conditions & faults", ex: "If the switch is open, current cannot flow. / When the circuit closes, current flows through the load." }
           ]
         },
         writing: {
-          taskTitle: "Describe an Electronic Component (Mô tả một linh kiện điện tử)",
-          orderTip: "CIRCUIT ROLE + CONNECTION + FUNCTION + VALUE/UNIT + FAILURE EFFECT",
+          taskTitle: "Unit 5 Writing Model — Describe an Electronic Component (Trang 34 PDF)",
+          orderTip: "CIRCUIT ROLE + CONNECTION + FUNCTION + VALUE (Ω) + APPLICATION + FAILURE EFFECT",
           template: [
-            "1. Component name & type (Tên linh kiện & loại thụ động/tích cực)",
-            "2. Connection in circuit (Cách mắc nối tiếp hay song song trong mạch)",
-            "3. Main function (Chức năng hạn dòng, lọc áp, đóng cắt...)",
-            "4. Unit / important specification (Đơn vị đo Ω, F, V và giá trị phù hợp)",
-            "5. Common applications (Ứng dụng trong mạch cảm biến, bo điều khiển)",
-            "6. Failure / wrong-value effect (Hậu quả nếu chọn sai giá trị hoặc hỏng)"
+            "1. Component name & Type/category (Tên & loại linh kiện thụ động/tích cực)",
+            "2. Circuit role & Connection (Vai trò & cách mắc nối tiếp/song song)",
+            "3. Function (Chức năng hạn dòng bảo vệ tải)",
+            "4. Important value / specification (Đơn vị đo Ω và yếu tố phụ thuộc)",
+            "5. Application (Ứng dụng thực tế)",
+            "6. Possible problem (Hậu quả nếu giá trị quá thấp hoặc quá cao)"
           ],
           keywords: ["passive electronic component", "limit current", "series", "LED", "ohms", "supply voltage", "sensor circuits", "overheat", "dim", "safe operation"],
-          modelTitle: "Model Answer: Resistor in an LED Circuit",
+          modelTitle: "Model Answer — Resistor in an LED Circuit (Trang 34 PDF)",
           modelEn: "A resistor is a passive electronic component used to limit current in a circuit. In an LED circuit, it is connected in series with the LED. The resistor reduces the current so that the LED is not damaged by excessive current. Its value is measured in ohms (Ω), and the correct resistance depends on the supply voltage and the required LED current. Resistors are commonly used in sensor circuits, control boards, and signal-conditioning networks. If the resistance is too low, the LED may receive too much current and overheat. If the resistance is too high, the LED may be very dim. Therefore, choosing the correct resistance is important for safe operation.",
-          modelVn: "Điện trở là một linh kiện điện tử thụ động được sử dụng để giới hạn dòng điện trong mạch. Trong mạch đèn LED, nó được mắc nối tiếp với đèn LED. Điện trở làm giảm dòng điện để đèn LED không bị hư hỏng do dòng điện quá lớn. Giá trị của nó được đo bằng đơn vị ôm (Ω), và giá trị điện trở chính xác phụ thuộc vào điện áp nguồn và dòng điện định mức của đèn LED. Điện trở thường được sử dụng trong các mạch cảm biến, bo mạch điều khiển và mạng điều hòa tín hiệu. Nếu điện trở quá thấp, đèn LED có thể nhận quá nhiều dòng điện và bị quá nhiệt. Nếu điện trở quá cao, đèn LED có thể sáng rất mờ. Do đó, việc chọn đúng giá trị điện trở là rất quan trọng để vận hành an toàn."
+          modelVn: "Điện trở là một linh kiện điện tử thụ động được sử dụng để giới hạn dòng điện trong một mạch điện. Trong một mạch đèn LED, nó được mắc nối tiếp với đèn LED. Điện trở làm giảm dòng điện để đèn LED không bị hư hỏng do dòng điện quá lớn. Giá trị của nó được đo bằng ôm (Ω), và giá trị điện trở chính xác phụ thuộc vào điện áp nguồn và dòng điện định mức của đèn LED. Điện trở thường được sử dụng trong các mạch cảm biến, bo mạch điều khiển và các mạng điều hòa tín hiệu. Nếu điện trở quá thấp, đèn LED có thể nhận quá nhiều dòng điện và bị quá nhiệt. Nếu điện trở quá cao, đèn LED có thể sáng rất mờ. Do đó, việc chọn đúng điện trở là rất quan trọng để vận hành an toàn."
         },
         exercises: [
           // Bài 5.1 (10 matching items)
@@ -1457,51 +1497,60 @@
 
       6: {
         id: 6,
-        title: "Unit 6: ICs & Microprocessors",
+        title: "Unit 6: Integrated Circuits & Microprocessors (Trang 35–41)",
         shortTitle: "Unit 6: ICs & MPU",
-        subtitle: "Vi mạch tích hợp (Digital, Analog, Mixed-signal), Quy trình chế tạo IC (Thể bị động), Kiến trúc Vi xử lý (CPU, CU, ALU, Buses)",
+        subtitle: "3 loại IC (Digital, Analog, Mixed-signal), Quy trình 8 bước chế tạo IC (Thể bị động), Kiến trúc Vi xử lý (CU, ALU, Registers, Cache, 3 Buses)",
         color: "blue",
-        coreIdea: "Many electronic functions can be integrated into a silicon chip; the microprocessor executes instructions and processes data in a digital system.",
-        whyMatters: "Integrated circuits make systems smaller, faster, and more reliable, while microprocessors enable programmable logic and complex computation.",
+        coreIdea: "Many electronic functions can be integrated into a chip; the microprocessor executes instructions and processes data in a digital system.",
+        whyMatters: "ICs make systems smaller, faster, and more reliable. 'IC' describes the integrated chip concept; 'microprocessor' describes one specific processing-oriented IC.",
         definitions: [
-          { title: "Integrated Circuit (IC)", text: "Many tiny electronic components fabricated on one semiconductor chip (usually silicon). Types: Digital IC (binary logic/memory), Analog IC (amplifiers/filters), Mixed-signal IC (ADC, DAC, sensor interface)." },
-          { title: "Microprocessor (MPU) vs IC", text: "'IC' describes the general integrated chip concept; 'Microprocessor' describes a specific programmable CPU chip that reads instructions, processes data, and requires external memory & I/O." },
-          { title: "CPU Internal Architecture & Buses", text: "Control Unit (CU): fetches, decodes, directs instructions. ALU: performs arithmetic & logic. Registers/Cache: ultra-fast temporary storage. Buses: Address bus (selects location), Data bus (carries data), Control bus (carries timing/control signals)." }
+          { title: "Integrated Circuit & 3 IC Types (Trang 35–36)", text: "IC: Many tiny electronic components fabricated on one semiconductor chip, usually silicon. Digital IC: binary logic/data (processors, memory). Analog IC: continuously changing signals (amplifiers, filters). Mixed-signal IC: analog + digital (ADC, DAC, sensor interface, motor-control IC)." },
+          { title: "Microprocessor & CPU Internal Idea (Trang 35, 39)", text: "Microprocessor: Programmable processor/CPU chip that reads instructions, processes data, makes logical decisions and produces output. Control Unit (CU) fetches, decodes & directs instructions. ALU performs arithmetic and logic. Registers (fastest/smallest) & Cache (fast frequent data) hold working data." },
+          { title: "8-Step IC Fabrication Sequence (Trang 37)", text: "Prepare wafer → Coat with photoresist → Place mask → Expose to UV → Etch areas → Add/dope layers → Cut into chips → Package & test." }
+        ],
+        examFocusList: [
+          "Mechatronics IC chain (Trang 36): Sensor → Signal-conditioning IC → Processor/Controller IC → Motor Driver IC → Actuator.",
+          "Buses are information paths connecting CPU, memory and I/O; they are NOT a separate 'box that computes' (Trang 39).",
+          "For fabrication/process writing, use PASSIVE VOICE + SEQUENCING words (First, next, then, after that, finally, before, during, when).",
+          "For device description, use function / parts / input / output."
         ],
         comparisonTable: {
-          headers: ["IC Fabrication Step (Quy trình)", "Active Sentence (Chủ động)", "Passive Sentence (Bị động - Ưu tiên trong bài thi)"],
+          headers: ["Processor Part / Bus (Trang 40)", "Main Function (Chức năng chính)", "Key Exam Distinction"],
           rows: [
-            ["1. Prepare wafer", "Technicians prepare the silicon wafer.", "First, the silicon wafer is prepared."],
-            ["2. Coat with photoresist", "Engineers coat the wafer with photoresist.", "Next, the wafer is coated with photoresist."],
-            ["3. Place mask & Expose to UV", "Ultraviolet light transfers the pattern.", "Then, a mask is placed and the pattern is transferred by UV light."],
-            ["4. Etch & Add/dope layers", "Chemicals etch areas and dope layers.", "After that, unwanted areas are etched and layers are doped."],
-            ["5. Cut, Package & Test", "Machines cut the wafer into chips.", "Finally, the wafer is cut into chips, packaged, and tested."]
+            ["CPU", "Main processing part of the system", "Executes instructions and processes data."],
+            ["Control Unit (CU)", "Directs operations and manages instruction flow", "Fetches, decodes, and directs instruction execution."],
+            ["ALU", "Performs arithmetic calculations and logic/comparisons", "Handles math (+, -) and logical decisions."],
+            ["Registers & Cache", "Fast temporary storage inside/near CPU", "Registers = fastest/smallest; Cache = fast frequently used data."],
+            ["Main memory", "Stores programs and data used by the system", "Connected to CPU via buses."],
+            ["Address bus", "Selects a memory or I/O location", "Specifies WHERE data is read/written."],
+            ["Data bus", "Carries data values", "Transfers actual binary information."],
+            ["Control bus", "Carries control/timing signals for operations", "Coordinates read/write timing."]
           ]
         },
         grammar: {
           title: "Language Focus: Passive Voice & Sequencing Words (Trang 37 PDF)",
-          tip: "Trong mô tả quy trình chế tạo (Fabrication Process), luôn dùng Thể Bị Động (is/are + V3/ed) kết hợp từ nối trình tự: First, Next, Then, After that, Finally.",
+          tip: "Trong mô tả quy trình chế tạo chip, luôn ưu tiên câu bị động (Passive) thay vì câu chủ động (Active).",
           table: [
-            { word: "Passive Voice", use: "be + Past Participle (V3/ed)", ex: "The wafer is coated with photoresist. / The wafer is cut into chips." },
-            { word: "Sequencing Words", use: "Chỉ trình tự các bước", ex: "First, next, then, after that, finally, before, during, when." },
-            { word: "consists of / includes", use: "Cấu tạo phần cứng", ex: "A microprocessor system consists of the CPU, memory, I/O, and buses." },
-            { word: "responsible for + V-ing", use: "Chức năng khối", ex: "The ALU is responsible for performing calculations and logic." }
+            { word: "Passive (Wafer coating)", use: "Active: Engineers coat the wafer with photoresist.", ex: "Passive: The wafer is coated with photoresist." },
+            { word: "Passive (UV transfer)", use: "Active: Ultraviolet light transfers the pattern.", ex: "Passive: The pattern is transferred by ultraviolet light." },
+            { word: "Passive (Chip cutting)", use: "Active: Machines cut the wafer into chips.", ex: "Passive: The wafer is cut into chips." },
+            { word: "SEQUENCING WORDS", use: "Trình tự 8 bước chế tạo IC", ex: "First, next, then, after that, finally, before, during, when." }
           ]
         },
         writing: {
-          taskTitle: "Describe a Microprocessor / IC (Mô tả Vi xử lý hoặc Vi mạch)",
-          orderTip: "DEVICE TYPE → MAIN FUNCTION → INTERNAL PARTS → INPUT → PROCESSING → OUTPUT → APPLICATION",
+          taskTitle: "Unit 6 Writing Model — Describe an IC or Microprocessor (Trang 41 PDF)",
+          orderTip: "NAME / TYPE → MAIN FUNCTION → MAIN PARTS (CPU/CU/ALU/BUSES) → INPUT → PROCESSING → OUTPUT → APPLICATION",
           template: [
-            "1. Name & category (Tên & loại vi mạch lập trình được)",
-            "2. Main function (Thực thi lệnh và xử lý dữ liệu)",
-            "3. System & CPU parts (CPU gồm Control Unit & ALU; kết nối Memory, I/O qua Buses)",
-            "4. Input & Output (Nhận dữ liệu đầu vào từ cảm biến/bàn phím -> xuất tín hiệu điều khiển)",
-            "5. Where it is used & why it matters (Ứng dụng máy tính/xử lý cao cấp & tầm quan trọng)"
+            "1. Name & Type / category (Tên & loại vi mạch lập trình được)",
+            "2. Main function (Chức năng thực thi lệnh và xử lý dữ liệu)",
+            "3. Main parts (CPU, Control Unit, ALU, memory, I/O devices, buses)",
+            "4. Input & Output (Dữ liệu vào từ cảm biến/bàn phím -> dữ liệu ra/tín hiệu điều khiển)",
+            "5. Where it is used & Why it is important (Ứng dụng & vai trò lập trình/ra quyết định)"
           ],
           keywords: ["programmable integrated circuit", "central processing unit", "execute instructions", "control unit", "ALU", "memory", "buses", "input data", "control signals", "decision-making"],
-          modelTitle: "Model Answer: Microprocessor",
+          modelTitle: "Model Answer — Microprocessor (Trang 41 PDF)",
           modelEn: "A microprocessor is a programmable integrated circuit that acts as the central processing unit of a digital system. It is used to execute instructions and process data. A microprocessor system normally includes the CPU, memory, input/output devices, and buses. Inside the CPU, the control unit directs instruction execution while the ALU performs calculations and logic operations. The processor receives input data from devices such as sensors or keyboards and reads instructions from memory. It processes the information and then produces output data or control signals. Microprocessors are commonly used in computers and other systems that require flexible, high-level processing. They are important because they make digital systems programmable and capable of complex decision-making.",
-          modelVn: "Bộ vi xử lý là một vi mạch tích hợp có thể lập trình được, đóng vai trò là đơn vị xử lý trung tâm (CPU) của một hệ thống số. Nó được dùng để thực thi các câu lệnh và xử lý dữ liệu. Một hệ thống vi xử lý thường bao gồm CPU, bộ nhớ, các thiết bị vào/ra (I/O) và các đường bus. Bên trong CPU, khối điều khiển (Control Unit) điều hướng việc thực thi lệnh trong khi khối ALU thực hiện các phép tính toán học và logic. Bộ xử lý nhận dữ liệu đầu vào từ các thiết bị như cảm biến hoặc bàn phím và đọc các câu lệnh từ bộ nhớ. Nó xử lý thông tin và sau đó tạo ra dữ liệu đầu ra hoặc các tín hiệu điều khiển. Bộ vi xử lý thường được sử dụng trong máy tính và các hệ thống đòi hỏi khả năng xử lý cấp cao, linh hoạt. Chúng rất quan trọng vì giúp các hệ thống số có thể lập trình được và có khả năng ra quyết định phức tạp."
+          modelVn: "Bộ vi xử lý là một vi mạch tích hợp có thể lập trình được, đóng vai trò là đơn vị xử lý trung tâm của một hệ thống số. Nó được sử dụng để thực thi các câu lệnh và xử lý dữ liệu. Một hệ thống vi xử lý thường bao gồm CPU, bộ nhớ, các thiết bị vào/ra và các đường bus. Bên trong CPU, khối điều khiển định hướng việc thực thi lệnh trong khi khối ALU thực hiện các phép tính toán học và logic. Bộ xử lý nhận dữ liệu đầu vào từ các thiết bị như cảm biến hoặc bàn phím và đọc các câu lệnh từ bộ nhớ. Nó xử lý thông tin và sau đó tạo ra dữ liệu đầu ra hoặc các tín hiệu điều khiển. Bộ vi xử lý thường được sử dụng trong máy tính và các hệ thống khác đòi hỏi khả năng xử lý cấp cao, linh hoạt. Chúng rất quan trọng vì làm cho các hệ thống số có thể lập trình được và có khả năng ra quyết định phức tạp."
         },
         exercises: [
           // AVKT.pdf Bài 6.1 (10 items classifying Microcontroller vs Microprocessor)
@@ -1515,7 +1564,7 @@
           { id: "u6_1_8", topic: "Bài tập AVKT.pdf (MCU vs Microprocessor)", type: "mcq", source: "AVKT.pdf (Unit 6 - Câu 8)", prompt: "Which device: 'Can control a small sensor-based system on one chip.'", options: ["Microcontroller (MCU)", "Microprocessor (MPU)"], correct: 0, explanation: "Microcontroller (MCU) có thể điều khiển một hệ thống nhỏ dùng cảm biến chỉ bằng một chip duy nhất." },
           { id: "u6_1_9", topic: "Bài tập AVKT.pdf (MCU vs Microprocessor)", type: "mcq", source: "AVKT.pdf (Unit 6 - Câu 9)", prompt: "Which device: 'Often needs external RAM and I/O devices.'", options: ["Microcontroller (MCU)", "Microprocessor (MPU)"], correct: 1, explanation: "Microprocessor (MPU) thường cần thêm RAM và thiết bị I/O ở bên ngoài." },
           { id: "u6_1_10", topic: "Bài tập AVKT.pdf (MCU vs Microprocessor)", type: "mcq", source: "AVKT.pdf (Unit 6 - Câu 10)", prompt: "Which device: 'Common in small robots and smart appliances.'", options: ["Microcontroller (MCU)", "Microprocessor (MPU)"], correct: 0, explanation: "Microcontroller (MCU) phổ biến trong các robot nhỏ và thiết bị gia dụng thông minh." },
-          // 8 câu trắc nghiệm lý thuyết & chế tạo IC từ Review for Final.pdf (Trang 35-41)
+          // 16 câu trắc nghiệm lý thuyết & chế tạo IC từ Review for Final.pdf (Trang 35-41)
           {
             id: "u6_mcq1", topic: "Kiến trúc CPU & Quy trình IC (PDF)", type: "mcq", source: "Review for Final (Trang 37)",
             prompt: "Convert to Passive Voice for IC fabrication description: 'Engineers coat the wafer with photoresist.'",
@@ -1668,54 +1717,60 @@
 
       7: {
         id: 7,
-        title: "Unit 7: Microcontrollers & Embedded Systems",
+        title: "Unit 7: Microcontrollers & Embedded Systems (Trang 42–49)",
         shortTitle: "Unit 7: MCU & Embedded",
-        subtitle: "Kiến trúc Vi điều khiển (Flash, RAM, EEPROM), Ngoại vi (GPIO, ADC, PWM, Timer), Giao tiếp (UART, I²C, SPI) & Hệ thống nhúng",
+        subtitle: "MCU vs Microprocessor, Kiến trúc chip MCU (Flash, RAM, EEPROM, Clock), Ngoại vi (GPIO, ADC, PWM, Timers), Giao tiếp (UART, I²C, SPI) & Hệ thống nhúng",
         color: "blue",
-        coreIdea: "A microcontroller integrates CPU, memory, I/O, and peripherals on one chip to perform specific embedded control tasks in real time.",
-        whyMatters: "MCUs are the intelligent brain inside robots, drones, smart appliances, and industrial controllers, bridging sensors to power drivers.",
+        coreIdea: "A microcontroller integrates CPU, memory, I/O and peripherals on one chip to perform specific embedded control tasks.",
+        whyMatters: "MCU ≠ development board (the board contains an MCU plus supporting hardware). The MCU creates control signals; a driver is still needed for high-power loads.",
         definitions: [
-          { title: "Microcontroller (MCU) vs Development Board", text: "MCU is the single integrated chip containing CPU, memory, I/O, and peripherals. A development board (like Arduino/STM32 board) contains the MCU plus supporting hardware (USB, voltage regulator, connectors)." },
-          { title: "Memory Types inside MCU", text: "Flash / ROM: stores firmware/program code (KEPT when power OFF). RAM: stores temporary variables/working data (LOST when power OFF). EEPROM / NVM: stores saved settings, calibration values, device ID (KEPT when power OFF)." },
-          { title: "7-Step Embedded Flow (Temperature-Controlled Fan)", text: "1. SENSE (Temp sensor measures heat) → 2. CONVERT (ADC converts analog voltage to digital) → 3. PROCESS (CPU compares with limits) → 4. DECIDE (Program determines speed) → 5. COMMAND (MCU generates PWM) → 6. DRIVE (Motor driver controls power) → 7. ACT (Fan rotates)." }
+          { title: "Microcontroller (MCU) & Embedded System (Trang 42)", text: "MCU: Compact control-oriented IC containing a CPU, memory, I/O and peripherals on one chip (compact, low power, low cost, real-time I/O). Embedded System: Computer-based control system built into a larger product to perform specific functions." },
+          { title: "Memory Types & Power OFF State (Trang 44)", text: "Flash / ROM: stores firmware/program (Power OFF = KEPT). RAM: stores temporary variables / working data (Power OFF = LOST). EEPROM / NVM: stores settings, calibration, device ID (Power OFF = KEPT)." },
+          { title: "7-Step Temperature-Controlled Fan (Trang 47)", text: "1. SENSE (Temp sensor measures heat) → 2. CONVERT (ADC converts analog voltage to digital) → 3. PROCESS (CPU compares with programmed limits) → 4. DECIDE (Program determines fan speed) → 5. COMMAND (MCU generates PWM) → 6. DRIVE (Motor driver controls power) → 7. ACT (Fan rotates)." }
+        ],
+        examFocusList: [
+          "Compare Microcontroller vs Microprocessor (Purpose, Memory+I/O, Peripherals, Typical use - Trang 42).",
+          "Peripherals: Digital I/O (HIGH/LOW), Analog Input + ADC, PWM Output (duty cycle), Timers (internal clock) vs Counters (external encoder pulses).",
+          "Communication purpose & wiring: UART (TX+RX), I²C (SDA+SCL 2-wire shared bus), SPI (MOSI+MISO+SCLK+CS fast synchronous).",
+          "Embedded flow: INPUT → CONVERSION → PROCESS → COMMAND → POWER INTERFACE → ACTUATOR."
         ],
         comparisonTable: {
-          headers: ["Peripheral / Interface", "Basic Function", "Wiring / Key Technical Detail"],
+          headers: ["Feature / Peripheral (Trang 42, 44–45)", "Microcontroller / Interface", "Microprocessor / Wiring & Function"],
           rows: [
-            ["GPIO", "Digital Input / Output", "Reads HIGH/LOW (buttons/switches) or drives logic outputs (LEDs)."],
-            ["ADC", "Analog-to-Digital Converter", "Converts continuous sensor voltage into digital numbers for the CPU."],
-            ["PWM", "Pulse Width Modulation", "Digital pulse whose duty cycle controls motor speed, LED brightness, or servo position."],
-            ["Timer / Counter", "Timing & Event Counting", "Timer counts internal clock events; Counter counts external pulses (e.g., encoder)."],
-            ["UART", "Asynchronous Serial", "TX + RX (+ GND); simple point-to-point communication with PC/modules."],
-            ["I²C", "Shared Two-Wire Bus", "SDA (Data) + SCL (Clock); connects multiple sensors, EEPROM, small displays."],
-            ["SPI", "Fast Synchronous Serial", "MOSI + MISO + SCLK + CS (Chip Select); high speed for displays, memory, ADCs."]
+            ["Purpose (Trang 42)", "Specific embedded control (MCU)", "General / high-level processing (Microprocessor)"],
+            ["Memory + I/O & Peripherals", "Usually integrated (timers, ADC, PWM, comm)", "Often external memory, I/O & support hardware"],
+            ["Typical Use", "Robots, appliances, smart sensors", "Computers, advanced processing systems"],
+            ["UART", "Simple asynchronous serial", "TX + RX (plus ground) — PC/module communication"],
+            ["I²C", "Shared two-wire bus for multiple devices", "SDA + SCL — sensors, EEPROM, small displays"],
+            ["SPI", "Fast synchronous serial interface", "MOSI + MISO + SCLK + chip select — displays, ADCs, memory"]
           ]
         },
         grammar: {
           title: "Language Focus: Describing Embedded Systems (Trang 48 PDF)",
-          tip: "Luôn đi theo trình tự luồng dữ liệu và năng lượng thực tế: PURPOSE → INPUT → ADC CONVERSION → CPU PROCESSING → PWM OUTPUT → MOTOR DRIVER → ACTUATOR.",
+          tip: "Embedded-system writing order: PURPOSE → INPUT → CONVERSION → PROCESSING → OUTPUT COMMAND → DRIVER → ACTUATOR.",
           table: [
-            { word: "contains / includes", use: "Thành phần bên trong MCU", ex: "The MCU contains a CPU, memory, I/O ports, and peripherals." },
-            { word: "receives / sends", use: "Trao đổi tín hiệu", ex: "The controller receives sensor data and sends a PWM signal to the driver." },
-            { word: "converts ... into ...", use: "Chức năng của ADC", ex: "The ADC converts analog voltage into a digital value." },
-            { word: "If / When", use: "Logic điều khiển", ex: "If the temperature is too high, the controller increases fan speed." }
+            { word: "CONTAINS / INCLUDES", use: "Cấu tạo bên trong chip MCU", ex: "The MCU contains a CPU, memory, I/O ports, timers and communication peripherals." },
+            { word: "RECEIVES / SENDS", use: "Luồng nhận và xuất tín hiệu", ex: "The controller receives sensor data and sends a control signal to the driver." },
+            { word: "CONVERTS ... INTO ...", use: "Chuyển đổi tín hiệu ADC", ex: "The ADC converts analog voltage into a digital value." },
+            { word: "RESPONSIBLE FOR", use: "Vai trò thực thi chương trình", ex: "The CPU is responsible for executing the program." },
+            { word: "WHEN ... / IF ...", use: "Điều kiện xử lý nhúng", ex: "If the temperature is too high, the controller increases fan speed." }
           ]
         },
         writing: {
-          taskTitle: "Describe an MCU-Based Embedded System (Mô tả hệ thống nhúng dùng vi điều khiển)",
-          orderTip: "PURPOSE → INPUT → CONVERSION (ADC) → PROCESSING (CPU/FLASH) → OUTPUT (PWM) → DRIVER → ACTUATOR",
+          taskTitle: "Unit 7 Writing Model — Describe an MCU-Based System (Trang 49 PDF)",
+          orderTip: "PURPOSE → INPUT → CONVERSION → PROCESSING → OUTPUT COMMAND → DRIVER → ACTUATOR",
           template: [
-            "1. System name & purpose (Tên hệ thống nhúng & mục đích tự động hóa)",
-            "2. Microcontroller & Input sensor (Vi điều khiển đọc cảm biến gì)",
-            "3. Signal conversion (ADC chuyển điện áp analog sang giá trị số)",
-            "4. CPU processing (CPU so sánh với ngưỡng lưu trong bộ nhớ Flash)",
-            "5. Output command & Driver (MCU xuất tín hiệu PWM/GPIO tới mạch driver)",
-            "6. Actuator action & Advantage (Cơ cấu chấp hành hoạt động & ưu điểm tiết kiệm/nhỏ gọn)"
+            "1. Device/system name & Purpose (Tên hệ thống & mục đích điều tiết tự động)",
+            "2. Microcontroller & Inputs (Vi điều khiển & cảm biến đầu vào)",
+            "3. Peripheral functions (ADC chuyển analog sang digital; Timer/PWM)",
+            "4. Processing (CPU so sánh với giới hạn lưu trong Flash memory)",
+            "5. Outputs & Driver / power interface (Tín hiệu PWM gửi tới motor driver cấp nguồn)",
+            "6. Application & Advantage (Ứng dụng & ưu điểm nhỏ gọn, tự động, tiết kiệm năng lượng)"
           ],
-          keywords: ["embedded system", "microcontroller", "temperature sensor", "analog voltage", "ADC", "digital value", "CPU", "Flash memory", "PWM", "motor driver", "fan speed"],
-          modelTitle: "Model Answer: Temperature-Controlled Fan",
+          keywords: ["temperature-controlled fan", "embedded system", "microcontroller", "temperature sensor", "analog voltage", "ADC", "digital value", "Flash memory", "PWM", "motor driver", "energy-efficient"],
+          modelTitle: "Model Answer — Temperature-Controlled Fan (Trang 49 PDF)",
           modelEn: "A temperature-controlled fan is an embedded system used to regulate cooling automatically. It uses a microcontroller to read a temperature sensor and control a fan motor. The sensor produces an analog voltage that changes with temperature. The MCU's ADC converts this analog signal into a digital value. The CPU processes the value and compares it with the programmed temperature limits stored in Flash memory. If the temperature is too high, the MCU generates a PWM control signal. The PWM signal is sent to a motor driver, which supplies the electrical power needed by the fan motor. As the temperature changes, the program can increase or decrease the fan speed. This system is compact, automatic, and energy-efficient.",
-          modelVn: "Quạt điều khiển theo nhiệt độ là một hệ thống nhúng được sử dụng để điều tiết việc làm mát một cách tự động. Nó sử dụng một vi điều khiển để đọc cảm biến nhiệt độ và điều khiển động cơ quạt. Cảm biến tạo ra một điện áp tương tự (analog) thay đổi theo nhiệt độ. Bộ ADC của vi điều khiển chuyển đổi tín hiệu tương tự này thành giá trị số. CPU xử lý giá trị và so sánh nó với các giới hạn nhiệt độ đã lập trình được lưu trong bộ nhớ Flash. Nếu nhiệt độ quá cao, vi điều khiển tạo ra một tín hiệu điều khiển PWM. Tín hiệu PWM được gửi đến mạch lái động cơ (motor driver), mạch này cung cấp năng lượng điện cần thiết cho động cơ quạt. Khi nhiệt độ thay đổi, chương trình có thể tăng hoặc giảm tốc độ quạt. Hệ thống này nhỏ gọn, tự động và tiết kiệm năng lượng."
+          modelVn: "Quạt điều khiển theo nhiệt độ là một hệ thống nhúng được sử dụng để điều tiết việc làm mát một cách tự động. Nó sử dụng một vi điều khiển để đọc cảm biến nhiệt độ và điều khiển động cơ quạt. Cảm biến tạo ra một điện áp tương tự thay đổi theo nhiệt độ. Bộ ADC của vi điều khiển chuyển đổi tín hiệu tương tự này thành một giá trị số. CPU xử lý giá trị và so sánh nó với các giới hạn nhiệt độ đã lập trình được lưu trong bộ nhớ Flash. Nếu nhiệt độ quá cao, vi điều khiển tạo ra một tín hiệu điều khiển PWM. Tín hiệu PWM được gửi đến mạch lái động cơ, mạch này cung cấp năng lượng điện cần thiết cho động cơ quạt. Khi nhiệt độ thay đổi, chương trình có thể tăng hoặc giảm tốc độ quạt. Hệ thống này nhỏ gọn, tự động và tiết kiệm năng lượng."
         },
         exercises: [
           // AVKT.pdf Unit 7 Memory Classification (10 items)
@@ -1749,7 +1804,7 @@
           { id: "u7_sys_6", topic: "Bài 6.2 AVKT.pdf (Input/Output hệ nhúng)", type: "mcq", source: "AVKT.pdf (Bài 6.2 - 6)", prompt: "Choose Input & Output for: '3D-printer axis (Trục của máy in 3D)'", options: ["Input: Limit switch / Encoder | Output: Stepper motor driver", "Input: Soil moisture | Output: Water pump", "Input: RFID scanner | Output: Solenoid lock", "Input: Pressure sensor | Output: Inlet valve"], correct: 0, explanation: "Trục máy in 3D dùng công tắc hành trình/encoder xác định gốc tọa độ và điều khiển động cơ bước (Stepper motor driver)." },
           { id: "u7_sys_7", topic: "Bài 6.2 AVKT.pdf (Input/Output hệ nhúng)", type: "mcq", source: "AVKT.pdf (Bài 6.2 - 7)", prompt: "Choose Input & Output for: 'Drone stabilization (Hệ thống cân bằng Drone)'", options: ["Input: Temperature sensor | Output: Fan", "Input: IMU (Gyroscope / Accelerometer) | Output: ESC / BLDC motor control signals", "Input: Light sensor | Output: LED", "Input: Water level sensor | Output: Valve"], correct: 1, explanation: "Hệ thống cân bằng Drone đọc dữ liệu nghiêng từ IMU và điều chỉnh tốc độ động cơ không chổi than qua bộ ESC." },
           { id: "u7_sys_8", topic: "Bài 6.2 AVKT.pdf (Input/Output hệ nhúng)", type: "mcq", source: "AVKT.pdf (Bài 6.2 - 8)", prompt: "Choose Input & Output for: 'Washing-machine water-level control (Điều khiển mức nước máy giặt)'", options: ["Input: Keypad | Output: Solenoid lock", "Input: Water level / Pressure sensor | Output: Inlet water valve / Relay", "Input: Ultrasonic sensor | Output: Buzzer", "Input: Light sensor | Output: Lamp"], correct: 1, explanation: "Máy giặt dùng cảm biến mức nước/áp suất để đóng ngắt van cấp nước đầu vào (Inlet water valve)." },
-          // 6 câu trắc nghiệm chuyên sâu từ Review for Final.pdf (Trang 42-49)
+          // 16 câu trắc nghiệm chuyên sâu từ Review for Final.pdf & AVKT trang 7
           {
             id: "u7_mcq1", topic: "Luồng hệ thống nhúng (PDF)", type: "mcq", source: "Review for Final (Trang 42)",
             prompt: "What is the difference between a 'Microcontroller (MCU)' and a 'Development Board'?",
@@ -1812,7 +1867,6 @@
             correct: 0,
             explanation: "Luồng chuẩn trang 46 PDF: INPUT (Sensor) → CONVERSION (ADC) → PROCESS (CPU) → COMMAND (PWM/GPIO) → POWER INTERFACE (Driver) → ACTUATOR."
           },
-          // 10 câu cuối trang 7 file AVKT.pdf (Microcontroller Reading & Translation)
           {
             id: "u7_avkt_1", topic: "Bài tập cuối trang 7 AVKT.pdf (MCU)", type: "mcq", source: "AVKT.pdf (Trang 7 - Câu 1)",
             prompt: "Why is a microcontroller suitable for embedded control systems?",
@@ -1923,16 +1977,16 @@
     };
 
     // =========================================================================
-    // 2. INTERACTIVE SVG BLOCK DIAGRAMS (MATCHING PDF COLOR RULES)
+    // 2. INTERACTIVE SVG BLOCK DIAGRAMS (EXACT MATCH WITH REVIEW FOR FINAL.PDF)
     // =========================================================================
     function getDiagramSVG(unitId) {
       const legend = `
         <div class="flex flex-wrap items-center gap-3 text-xs font-medium mt-3 pt-3 border-t border-slate-200 dark:border-slate-700">
-          <span class="text-slate-500 dark:text-slate-400">Quy tắc màu sơ đồ (PDF):</span>
-          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Measurement / Feedback</span>
-          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800"><span class="w-2 h-2 rounded-full bg-blue-500"></span> Control Signal / Info</span>
-          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Electrical / Fluid Power</span>
-          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600"><span class="w-2 h-2 rounded-full bg-slate-500"></span> Mechanical Motion</span>
+          <span class="text-slate-500 dark:text-slate-400">Quy tắc màu chuẩn (Trang 50 PDF):</span>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-green-50 dark:bg-green-950/60 text-green-700 dark:text-green-300 border border-green-200 dark:border-green-800"><span class="w-2 h-2 rounded-full bg-green-600"></span> Measurement / Feedback</span>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800"><span class="w-2 h-2 rounded-full bg-blue-600"></span> Control Information</span>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800"><span class="w-2 h-2 rounded-full bg-orange-600"></span> Electrical / Fluid Power</span>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600"><span class="w-2 h-2 rounded-full bg-slate-600"></span> Mechanical Motion</span>
         </div>
       `;
 
@@ -1940,236 +1994,241 @@
         0: `
           <svg viewBox="0 0 880 230" class="w-full h-auto max-h-64 select-none">
             <defs>
-              <marker id="arrGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#10b981"/></marker>
-              <marker id="arrBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b82f6"/></marker>
-              <marker id="arrOrange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#f59e0b"/></marker>
-              <marker id="arrGray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+              <marker id="arrGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#16a34a"/></marker>
+              <marker id="arrBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/></marker>
+              <marker id="arrOrange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ea580c"/></marker>
+              <marker id="arrGray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#475569"/></marker>
             </defs>
-            <!-- Blocks -->
+            <!-- Cross-Unit Diagram Page 50 -->
             <g class="diagram-box">
-              <rect x="20" y="30" width="120" height="62" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-              <text x="80" y="58" text-anchor="middle" font-weight="700" font-size="14" fill="#065f46">Sensor</text>
-              <text x="80" y="76" text-anchor="middle" font-size="11" fill="#047857">Measures</text>
+              <rect x="15" y="28" width="115" height="62" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+              <text x="72" y="56" text-anchor="middle" font-weight="700" font-size="14" fill="#166534">Sensor</text>
+              <text x="72" y="74" text-anchor="middle" font-size="10" fill="#15803d">Measurement</text>
             </g>
             <g class="diagram-box">
-              <rect x="190" y="30" width="140" height="62" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-              <text x="260" y="58" text-anchor="middle" font-weight="700" font-size="14" fill="#1e40af">Controller / MCU</text>
-              <text x="260" y="76" text-anchor="middle" font-size="11" fill="#1d4ed8">Decides</text>
+              <rect x="175" y="28" width="135" height="62" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+              <text x="242" y="54" text-anchor="middle" font-weight="700" font-size="13" fill="#1e40af">Controller /</text>
+              <text x="242" y="72" text-anchor="middle" font-weight="700" font-size="13" fill="#1e40af">MCU</text>
             </g>
             <g class="diagram-box">
-              <rect x="380" y="30" width="120" height="62" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
-              <text x="440" y="58" text-anchor="middle" font-weight="700" font-size="14" fill="#92400e">Driver</text>
-              <text x="440" y="76" text-anchor="middle" font-size="11" fill="#b45309">Power Interface</text>
+              <rect x="355" y="28" width="115" height="62" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+              <text x="412" y="56" text-anchor="middle" font-weight="700" font-size="14" fill="#9a3412">Driver</text>
+              <text x="412" y="74" text-anchor="middle" font-size="10" fill="#c2410c">Power Interface</text>
             </g>
             <g class="diagram-box">
-              <rect x="380" y="140" width="120" height="58" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
-              <text x="440" y="166" text-anchor="middle" font-weight="700" font-size="13" fill="#92400e">Power Source</text>
-              <text x="440" y="182" text-anchor="middle" font-size="11" fill="#b45309">V / I / Air / Oil</text>
+              <rect x="355" y="135" width="115" height="55" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+              <text x="412" y="160" text-anchor="middle" font-weight="700" font-size="12" fill="#9a3412">Power</text>
+              <text x="412" y="176" text-anchor="middle" font-weight="700" font-size="12" fill="#9a3412">Source</text>
             </g>
             <g class="diagram-box">
-              <rect x="550" y="30" width="125" height="62" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
-              <text x="612" y="58" text-anchor="middle" font-weight="700" font-size="14" fill="#92400e">Actuator</text>
-              <text x="612" y="76" text-anchor="middle" font-size="11" fill="#b45309">Creates Motion</text>
+              <rect x="515" y="28" width="115" height="62" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+              <text x="572" y="56" text-anchor="middle" font-weight="700" font-size="14" fill="#9a3412">Actuator</text>
+              <text x="572" y="74" text-anchor="middle" font-size="10" fill="#c2410c">Motion / Force</text>
             </g>
             <g class="diagram-box">
-              <rect x="725" y="30" width="135" height="62" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-              <text x="792" y="56" text-anchor="middle" font-weight="700" font-size="13" fill="#1e293b">Mechanism</text>
-              <text x="792" y="75" text-anchor="middle" font-size="11" fill="#475569">&amp; Useful Output</text>
+              <rect x="665" y="28" width="115" height="62" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+              <text x="722" y="54" text-anchor="middle" font-weight="700" font-size="12" fill="#1e293b">Mechanical</text>
+              <text x="722" y="71" text-anchor="middle" font-weight="700" font-size="12" fill="#1e293b">System</text>
             </g>
+            <g class="diagram-box">
+              <rect x="805" y="28" width="65" height="62" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+              <text x="837" y="63" text-anchor="middle" font-weight="700" font-size="12" fill="#166534">Output</text>
+            </g>
+
             <!-- Arrows -->
-            <line x1="140" y1="61" x2="186" y2="61" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrGreen)"/>
-            <text x="163" y="52" text-anchor="middle" font-size="10" font-weight="600" fill="#059669">signal</text>
+            <line x1="130" y1="59" x2="171" y2="59" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+            <text x="150" y="49" text-anchor="middle" font-size="10" font-weight="600" fill="#16a34a">data</text>
 
-            <line x1="330" y1="61" x2="376" y2="61" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrBlue)"/>
-            <text x="353" y="52" text-anchor="middle" font-size="10" font-weight="600" fill="#2563eb">PWM/cmd</text>
+            <line x1="310" y1="59" x2="351" y2="59" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+            <text x="330" y="49" text-anchor="middle" font-size="10" font-weight="600" fill="#2563eb">PWM/cmd</text>
 
-            <line x1="440" y1="140" x2="440" y2="96" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrOrange)"/>
-            <line x1="500" y1="61" x2="546" y2="61" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrOrange)"/>
-            <text x="523" y="52" text-anchor="middle" font-size="10" font-weight="600" fill="#d97706">power</text>
+            <line x1="412" y1="135" x2="412" y2="94" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrOrange)"/>
+            <line x1="470" y1="59" x2="511" y2="59" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrOrange)"/>
+            <text x="490" y="49" text-anchor="middle" font-size="10" font-weight="600" fill="#ea580c">power</text>
 
-            <line x1="675" y1="61" x2="721" y2="61" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrGray)"/>
-            <text x="698" y="52" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">motion</text>
+            <line x1="630" y1="59" x2="661" y2="59" stroke="#475569" stroke-width="2.5" marker-end="url(#arrGray)"/>
+            <line x1="780" y1="59" x2="801" y2="59" stroke="#475569" stroke-width="2.5" marker-end="url(#arrGray)"/>
 
             <!-- Feedback Loop -->
-            <path d="M 792 92 L 792 212 L 80 212 L 80 96" fill="none" stroke="#10b981" stroke-width="2.5" class="flow-line" marker-end="url(#arrGreen)"/>
-            <text x="440" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">FEEDBACK LOOP: Measured actual result returns to Sensor / Controller</text>
+            <path d="M 837 90 L 837 206 L 72 206 L 72 94" fill="none" stroke="#16a34a" stroke-width="2.5" class="flow-line" marker-end="url(#arrGreen)"/>
+            <text x="460" y="220" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">FEEDBACK: measured result returns to control (Trang 50 PDF)</text>
           </svg>
         `,
         1: `
           <svg viewBox="0 0 860 210" class="w-full h-auto max-h-60 select-none">
             <defs>
-              <marker id="u1G" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#10b981"/></marker>
-              <marker id="u1B" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b82f6"/></marker>
-              <marker id="u1Gr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+              <marker id="u1G" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#16a34a"/></marker>
+              <marker id="u1B" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/></marker>
+              <marker id="u1Gr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#475569"/></marker>
             </defs>
+            <!-- Page 5 Diagram -->
             <g class="diagram-box"><rect x="15" y="30" width="115" height="60" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><text x="72" y="57" text-anchor="middle" font-weight="700" font-size="12" fill="#334155">Physical</text><text x="72" y="73" text-anchor="middle" font-weight="700" font-size="12" fill="#334155">Condition</text></g>
-            <g class="diagram-box"><rect x="165" y="30" width="110" height="60" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/><text x="220" y="64" text-anchor="middle" font-weight="700" font-size="14" fill="#065f46">Sensor</text></g>
-            <g class="diagram-box"><rect x="315" y="30" width="120" height="60" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/><text x="375" y="64" text-anchor="middle" font-weight="700" font-size="14" fill="#1e40af">Controller</text></g>
-            <g class="diagram-box"><rect x="475" y="30" width="115" height="60" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/><text x="532" y="64" text-anchor="middle" font-weight="700" font-size="14" fill="#92400e">Actuator</text></g>
-            <g class="diagram-box"><rect x="625" y="30" width="115" height="60" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="682" y="57" text-anchor="middle" font-weight="700" font-size="12" fill="#1e293b">Mechanical</text><text x="682" y="73" text-anchor="middle" font-weight="700" font-size="12" fill="#1e293b">System</text></g>
-            <g class="diagram-box"><rect x="765" y="30" width="80" height="60" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/><text x="805" y="64" text-anchor="middle" font-weight="700" font-size="13" fill="#065f46">Output</text></g>
+            <g class="diagram-box"><rect x="165" y="30" width="110" height="60" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/><text x="220" y="64" text-anchor="middle" font-weight="700" font-size="14" fill="#166534">Sensor</text></g>
+            <g class="diagram-box"><rect x="315" y="30" width="120" height="60" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="375" y="64" text-anchor="middle" font-weight="700" font-size="14" fill="#1e40af">Controller</text></g>
+            <g class="diagram-box"><rect x="475" y="30" width="115" height="60" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/><text x="532" y="64" text-anchor="middle" font-weight="700" font-size="14" fill="#9a3412">Actuator</text></g>
+            <g class="diagram-box"><rect x="625" y="30" width="115" height="60" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/><text x="682" y="57" text-anchor="middle" font-weight="700" font-size="12" fill="#1e293b">Mechanical</text><text x="682" y="73" text-anchor="middle" font-weight="700" font-size="12" fill="#1e293b">System</text></g>
+            <g class="diagram-box"><rect x="765" y="30" width="80" height="60" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/><text x="805" y="64" text-anchor="middle" font-weight="700" font-size="13" fill="#166534">Output</text></g>
 
-            <line x1="130" y1="60" x2="161" y2="60" stroke="#10b981" stroke-width="2" marker-end="url(#u1G)"/>
-            <line x1="275" y1="60" x2="311" y2="60" stroke="#10b981" stroke-width="2" marker-end="url(#u1G)"/>
-            <text x="293" y="110" text-anchor="middle" font-size="10" fill="#059669">measurement</text>
-            <line x1="435" y1="60" x2="471" y2="60" stroke="#3b82f6" stroke-width="2" marker-end="url(#u1B)"/>
-            <text x="453" y="110" text-anchor="middle" font-size="10" fill="#2563eb">control cmd</text>
-            <line x1="590" y1="60" x2="621" y2="60" stroke="#64748b" stroke-width="2" marker-end="url(#u1Gr)"/>
-            <line x1="740" y1="60" x2="761" y2="60" stroke="#64748b" stroke-width="2" marker-end="url(#u1Gr)"/>
-            <text x="682" y="110" text-anchor="middle" font-size="10" fill="#475569">mechanical action</text>
+            <line x1="130" y1="60" x2="161" y2="60" stroke="#16a34a" stroke-width="2" marker-end="url(#u1G)"/>
+            <line x1="275" y1="60" x2="311" y2="60" stroke="#16a34a" stroke-width="2" marker-end="url(#u1G)"/>
+            <text x="220" y="108" text-anchor="middle" font-size="10" fill="#16a34a">measurement signal</text>
+            <line x1="435" y1="60" x2="471" y2="60" stroke="#2563eb" stroke-width="2" marker-end="url(#u1B)"/>
+            <text x="532" y="108" text-anchor="middle" font-size="10" fill="#2563eb">control command</text>
+            <line x1="590" y1="60" x2="621" y2="60" stroke="#475569" stroke-width="2" marker-end="url(#u1Gr)"/>
+            <line x1="740" y1="60" x2="761" y2="60" stroke="#475569" stroke-width="2" marker-end="url(#u1Gr)"/>
+            <text x="682" y="108" text-anchor="middle" font-size="10" fill="#475569">mechanical action</text>
 
-            <path d="M 805 90 L 805 170 L 220 170 L 220 94" fill="none" stroke="#10b981" stroke-width="2.5" class="flow-line" marker-end="url(#u1G)"/>
-            <text x="510" y="190" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">feedback: the measured result returns to the sensing/control side</text>
+            <path d="M 805 90 L 805 170 L 220 170 L 220 94" fill="none" stroke="#16a34a" stroke-width="2.5" class="flow-line" marker-end="url(#u1G)"/>
+            <text x="510" y="190" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">feedback: the measured result returns to the sensing/control side (Trang 5 PDF)</text>
           </svg>
         `,
         2: `
           <svg viewBox="0 0 840 160" class="w-full h-auto max-h-48 select-none">
-            <defs><marker id="u2Gr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker></defs>
-            <g class="diagram-box"><rect x="15" y="30" width="135" height="65" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/><text x="82" y="58" text-anchor="middle" font-weight="700" font-size="12" fill="#92400e">Motor /</text><text x="82" y="75" text-anchor="middle" font-weight="700" font-size="12" fill="#92400e">Input Shaft</text></g>
-            <g class="diagram-box"><rect x="185" y="30" width="130" height="65" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="250" y="58" text-anchor="middle" font-weight="700" font-size="13" fill="#1e293b">Gear Pair</text><text x="250" y="76" text-anchor="middle" font-size="10" fill="#475569">Speed / Torque</text></g>
-            <g class="diagram-box"><rect x="350" y="30" width="130" height="65" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="415" y="58" text-anchor="middle" font-weight="700" font-size="13" fill="#1e293b">Belt + Pulleys</text><text x="415" y="76" text-anchor="middle" font-size="10" fill="#475569">Long Distance</text></g>
-            <g class="diagram-box"><rect x="515" y="30" width="145" height="65" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="587" y="58" text-anchor="middle" font-weight="700" font-size="12" fill="#1e293b">Bearing-Supported</text><text x="587" y="75" text-anchor="middle" font-weight="700" font-size="12" fill="#1e293b">Shaft (-Friction)</text></g>
-            <g class="diagram-box"><rect x="695" y="30" width="130" height="65" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/><text x="760" y="58" text-anchor="middle" font-weight="700" font-size="13" fill="#065f46">Mechanical</text><text x="760" y="75" text-anchor="middle" font-weight="700" font-size="13" fill="#065f46">Load</text></g>
-            <line x1="150" y1="62" x2="181" y2="62" stroke="#64748b" stroke-width="2.5" marker-end="url(#u2Gr)"/>
-            <line x1="315" y1="62" x2="346" y2="62" stroke="#64748b" stroke-width="2.5" marker-end="url(#u2Gr)"/>
-            <line x1="480" y1="62" x2="511" y2="62" stroke="#64748b" stroke-width="2.5" marker-end="url(#u2Gr)"/>
-            <line x1="660" y1="62" x2="691" y2="62" stroke="#64748b" stroke-width="2.5" marker-end="url(#u2Gr)"/>
-            <text x="420" y="135" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Mechanical Motion Path: A mechanism transfers/modifies motion; the actuator creates it.</text>
+            <defs><marker id="u2Gr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#475569"/></marker></defs>
+            <!-- Page 12 Diagram -->
+            <g class="diagram-box"><rect x="15" y="30" width="135" height="65" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/><text x="82" y="58" text-anchor="middle" font-weight="700" font-size="12" fill="#9a3412">Motor /</text><text x="82" y="75" text-anchor="middle" font-weight="700" font-size="12" fill="#9a3412">Input Shaft</text></g>
+            <g class="diagram-box"><rect x="185" y="30" width="130" height="65" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/><text x="250" y="58" text-anchor="middle" font-weight="700" font-size="13" fill="#1e293b">Gear Pair</text><text x="250" y="76" text-anchor="middle" font-size="10" fill="#475569">Speed / Torque</text></g>
+            <g class="diagram-box"><rect x="350" y="30" width="130" height="65" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/><text x="415" y="58" text-anchor="middle" font-weight="700" font-size="13" fill="#1e293b">Belt + Pulleys</text><text x="415" y="76" text-anchor="middle" font-size="10" fill="#475569">Distance / Quiet</text></g>
+            <g class="diagram-box"><rect x="515" y="30" width="145" height="65" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/><text x="587" y="58" text-anchor="middle" font-weight="700" font-size="12" fill="#1e293b">Bearing-Supported</text><text x="587" y="75" text-anchor="middle" font-weight="700" font-size="12" fill="#1e293b">Shaft (-Friction)</text></g>
+            <g class="diagram-box"><rect x="695" y="30" width="130" height="65" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/><text x="760" y="58" text-anchor="middle" font-weight="700" font-size="13" fill="#166534">Mechanical</text><text x="760" y="75" text-anchor="middle" font-weight="700" font-size="13" fill="#166534">Load</text></g>
+            <line x1="150" y1="62" x2="181" y2="62" stroke="#475569" stroke-width="2.5" marker-end="url(#u2Gr)"/>
+            <line x1="315" y1="62" x2="346" y2="62" stroke="#475569" stroke-width="2.5" marker-end="url(#u2Gr)"/>
+            <line x1="480" y1="62" x2="511" y2="62" stroke="#475569" stroke-width="2.5" marker-end="url(#u2Gr)"/>
+            <line x1="660" y1="62" x2="691" y2="62" stroke="#475569" stroke-width="2.5" marker-end="url(#u2Gr)"/>
+            <text x="420" y="135" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Unit 2 Main Diagram — Mechanical Motion Path (Trang 12 PDF)</text>
           </svg>
         `,
         3: `
           <svg viewBox="0 0 820 205" class="w-full h-auto max-h-56 select-none">
             <defs>
-              <marker id="u3B" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b82f6"/></marker>
-              <marker id="u3O" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#f59e0b"/></marker>
-              <marker id="u3Gr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+              <marker id="u3B" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/></marker>
+              <marker id="u3O" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ea580c"/></marker>
+              <marker id="u3Gr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#475569"/></marker>
             </defs>
-            <g class="diagram-box"><rect x="25" y="25" width="145" height="65" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/><text x="97" y="55" text-anchor="middle" font-weight="700" font-size="14" fill="#1e40af">Controller</text><text x="97" y="73" text-anchor="middle" font-size="11" fill="#1d4ed8">Info / Command</text></g>
-            <g class="diagram-box"><rect x="245" y="25" width="155" height="65" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/><text x="322" y="55" text-anchor="middle" font-weight="700" font-size="14" fill="#92400e">Driver / Valve</text><text x="322" y="73" text-anchor="middle" font-size="11" fill="#b45309">Controls Energy</text></g>
-            <g class="diagram-box"><rect x="245" y="130" width="155" height="60" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/><text x="322" y="156" text-anchor="middle" font-weight="700" font-size="12" fill="#92400e">Power / Air /</text><text x="322" y="173" text-anchor="middle" font-weight="700" font-size="12" fill="#92400e">Hydraulic Source</text></g>
-            <g class="diagram-box"><rect x="475" y="25" width="140" height="65" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/><text x="545" y="55" text-anchor="middle" font-weight="700" font-size="14" fill="#92400e">Actuator</text><text x="545" y="73" text-anchor="middle" font-size="11" fill="#b45309">Converts Energy</text></g>
-            <g class="diagram-box"><rect x="670" y="25" width="130" height="65" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="735" y="55" text-anchor="middle" font-weight="700" font-size="13" fill="#1e293b">Mechanical</text><text x="735" y="73" text-anchor="middle" font-weight="700" font-size="13" fill="#1e293b">Load</text></g>
+            <!-- Page 18 Diagram -->
+            <g class="diagram-box"><rect x="25" y="25" width="145" height="65" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="97" y="55" text-anchor="middle" font-weight="700" font-size="14" fill="#1e40af">Controller</text><text x="97" y="73" text-anchor="middle" font-size="11" fill="#1d4ed8">Info / Command</text></g>
+            <g class="diagram-box"><rect x="245" y="25" width="155" height="65" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/><text x="322" y="55" text-anchor="middle" font-weight="700" font-size="14" fill="#9a3412">Driver / Valve</text><text x="322" y="73" text-anchor="middle" font-size="11" fill="#c2410c">Controls Energy</text></g>
+            <g class="diagram-box"><rect x="245" y="130" width="155" height="60" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/><text x="322" y="156" text-anchor="middle" font-weight="700" font-size="12" fill="#9a3412">Power / Air /</text><text x="322" y="173" text-anchor="middle" font-weight="700" font-size="12" fill="#9a3412">Hydraulic Source</text></g>
+            <g class="diagram-box"><rect x="475" y="25" width="140" height="65" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/><text x="545" y="55" text-anchor="middle" font-weight="700" font-size="14" fill="#9a3412">Actuator</text><text x="545" y="73" text-anchor="middle" font-size="11" fill="#c2410c">Converts Energy</text></g>
+            <g class="diagram-box"><rect x="670" y="25" width="130" height="65" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/><text x="735" y="55" text-anchor="middle" font-weight="700" font-size="13" fill="#1e293b">Mechanical</text><text x="735" y="73" text-anchor="middle" font-weight="700" font-size="13" fill="#1e293b">Load</text></g>
 
-            <line x1="170" y1="57" x2="241" y2="57" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#u3B)"/>
+            <line x1="170" y1="57" x2="241" y2="57" stroke="#2563eb" stroke-width="2.5" marker-end="url(#u3B)"/>
             <text x="205" y="48" text-anchor="middle" font-size="10" font-weight="600" fill="#2563eb">control signal</text>
 
-            <line x1="322" y1="130" x2="322" y2="94" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#u3O)"/>
-            <line x1="400" y1="57" x2="471" y2="57" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#u3O)"/>
-            <text x="436" y="48" text-anchor="middle" font-size="10" font-weight="600" fill="#d97706">energy</text>
+            <line x1="322" y1="130" x2="322" y2="94" stroke="#ea580c" stroke-width="2.5" marker-end="url(#u3O)"/>
+            <line x1="400" y1="57" x2="471" y2="57" stroke="#ea580c" stroke-width="2.5" marker-end="url(#u3O)"/>
+            <text x="436" y="48" text-anchor="middle" font-size="10" font-weight="600" fill="#ea580c">controlled energy</text>
 
-            <line x1="615" y1="57" x2="666" y2="57" stroke="#64748b" stroke-width="2.5" marker-end="url(#u3Gr)"/>
+            <line x1="615" y1="57" x2="666" y2="57" stroke="#475569" stroke-width="2.5" marker-end="url(#u3Gr)"/>
           </svg>
         `,
         4: `
           <svg viewBox="0 0 820 185" class="w-full h-auto max-h-52 select-none">
             <defs>
-              <marker id="u4G" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#10b981"/></marker>
-              <marker id="u4B" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b82f6"/></marker>
+              <marker id="u4G" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#16a34a"/></marker>
+              <marker id="u4B" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/></marker>
             </defs>
-            <g class="diagram-box"><rect x="20" y="25" width="140" height="65" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="90" y="53" text-anchor="middle" font-weight="700" font-size="13" fill="#1e293b">Physical Quantity</text><text x="90" y="71" text-anchor="middle" font-size="10" fill="#475569">Heat, Pressure, Dist.</text></g>
-            <g class="diagram-box"><rect x="215" y="25" width="135" height="65" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/><text x="282" y="53" text-anchor="middle" font-weight="700" font-size="14" fill="#065f46">Sensor</text><text x="282" y="71" text-anchor="middle" font-size="10" fill="#047857">Detects &amp; Measures</text></g>
-            <g class="diagram-box"><rect x="405" y="25" width="175" height="65" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/><text x="492" y="50" text-anchor="middle" font-weight="700" font-size="12" fill="#065f46">Electrical / Digital Signal</text><text x="492" y="67" text-anchor="middle" font-size="10" fill="#047857">Analog (ADC) or Pulse/I2C</text></g>
-            <g class="diagram-box"><rect x="635" y="25" width="160" height="65" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/><text x="715" y="53" text-anchor="middle" font-weight="700" font-size="13" fill="#1e40af">Controller</text><text x="715" y="71" text-anchor="middle" font-size="10" fill="#1d4ed8">Decision / Command</text></g>
+            <!-- Page 22 & 26 Diagram -->
+            <g class="diagram-box"><rect x="20" y="25" width="140" height="65" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/><text x="90" y="53" text-anchor="middle" font-weight="700" font-size="13" fill="#1e293b">Physical Quantity</text><text x="90" y="71" text-anchor="middle" font-size="10" fill="#475569">Heat, Pressure, Dist.</text></g>
+            <g class="diagram-box"><rect x="215" y="25" width="135" height="65" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/><text x="282" y="53" text-anchor="middle" font-weight="700" font-size="14" fill="#166534">Sensor</text><text x="282" y="71" text-anchor="middle" font-size="10" fill="#15803d">Detects &amp; Measures</text></g>
+            <g class="diagram-box"><rect x="405" y="25" width="175" height="65" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/><text x="492" y="50" text-anchor="middle" font-weight="700" font-size="12" fill="#166534">Electrical / Digital Signal</text><text x="492" y="67" text-anchor="middle" font-size="10" fill="#15803d">Analog (ADC) or Pulse/I2C</text></g>
+            <g class="diagram-box"><rect x="635" y="25" width="160" height="65" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="715" y="53" text-anchor="middle" font-weight="700" font-size="13" fill="#1e40af">Controller</text><text x="715" y="71" text-anchor="middle" font-size="10" fill="#1d4ed8">Decision / Command</text></g>
 
-            <line x1="160" y1="57" x2="211" y2="57" stroke="#10b981" stroke-width="2.5" marker-end="url(#u4G)"/>
-            <line x1="350" y1="57" x2="401" y2="57" stroke="#10b981" stroke-width="2.5" marker-end="url(#u4G)"/>
-            <line x1="580" y1="57" x2="631" y2="57" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#u4B)"/>
-            <path d="M 715 90 L 715 145 L 282 145 L 282 94" fill="none" stroke="#10b981" stroke-width="2" class="flow-line" marker-end="url(#u4G)"/>
-            <text x="500" y="165" text-anchor="middle" font-size="11" font-weight="600" fill="#059669">Closed-Loop Measurement: Feedback is information, not power.</text>
+            <line x1="160" y1="57" x2="211" y2="57" stroke="#16a34a" stroke-width="2.5" marker-end="url(#u4G)"/>
+            <line x1="350" y1="57" x2="401" y2="57" stroke="#16a34a" stroke-width="2.5" marker-end="url(#u4G)"/>
+            <line x1="580" y1="57" x2="631" y2="57" stroke="#2563eb" stroke-width="2.5" marker-end="url(#u4B)"/>
+            <path d="M 715 90 L 715 145 L 282 145 L 282 94" fill="none" stroke="#16a34a" stroke-width="2" class="flow-line" marker-end="url(#u4G)"/>
+            <text x="500" y="165" text-anchor="middle" font-size="11" font-weight="600" fill="#16a34a">Unit 4 Measurement &amp; Feedback Path (Trang 22 &amp; 26 PDF)</text>
           </svg>
         `,
         5: `
           <svg viewBox="0 0 840 205" class="w-full h-auto max-h-56 select-none">
             <defs>
-              <marker id="u5B" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b82f6"/></marker>
-              <marker id="u5O" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#f59e0b"/></marker>
-              <marker id="u5G" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#10b981"/></marker>
+              <marker id="u5B" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/></marker>
+              <marker id="u5O" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ea580c"/></marker>
             </defs>
-            <!-- Left: Simple LED Circuit -->
+            <!-- Page 32 Diagrams A & B -->
             <rect x="15" y="15" width="320" height="175" rx="12" fill="none" stroke="#cbd5e1" stroke-dasharray="4 4"/>
-            <text x="175" y="36" text-anchor="middle" font-weight="700" font-size="12" fill="#475569">A. SIMPLE LED CIRCUIT (SERIES)</text>
-            <rect x="35" y="55" width="75" height="40" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/><text x="72" y="79" text-anchor="middle" font-weight="700" font-size="11" fill="#92400e">Source (V)</text>
-            <rect x="135" y="55" width="75" height="40" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/><text x="172" y="79" text-anchor="middle" font-weight="700" font-size="11" fill="#1e40af">Switch</text>
-            <rect x="235" y="55" width="80" height="40" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="275" y="79" text-anchor="middle" font-weight="700" font-size="11" fill="#1e293b">Resistor (Ω)</text>
-            <rect x="135" y="125" width="90" height="40" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/><text x="180" y="149" text-anchor="middle" font-weight="700" font-size="11" fill="#065f46">LED / Load</text>
-            <line x1="110" y1="75" x2="135" y2="75" stroke="#f59e0b" stroke-width="2"/>
-            <line x1="210" y1="75" x2="235" y2="75" stroke="#f59e0b" stroke-width="2"/>
-            <path d="M 275 95 L 275 145 L 225 145" fill="none" stroke="#f59e0b" stroke-width="2"/>
-            <path d="M 135 145 L 72 145 L 72 95" fill="none" stroke="#f59e0b" stroke-width="2"/>
+            <text x="175" y="36" text-anchor="middle" font-weight="700" font-size="12" fill="#475569">A. SIMPLE LED CIRCUIT (Trang 32)</text>
+            <rect x="35" y="55" width="75" height="40" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/><text x="72" y="79" text-anchor="middle" font-weight="700" font-size="11" fill="#9a3412">Source (V)</text>
+            <rect x="135" y="55" width="75" height="40" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="172" y="79" text-anchor="middle" font-weight="700" font-size="11" fill="#1e40af">Switch</text>
+            <rect x="235" y="55" width="80" height="40" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/><text x="275" y="79" text-anchor="middle" font-weight="700" font-size="11" fill="#1e293b">Resistor (Ω)</text>
+            <rect x="135" y="125" width="90" height="40" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/><text x="180" y="149" text-anchor="middle" font-weight="700" font-size="11" fill="#166534">LED / Load</text>
+            <line x1="110" y1="75" x2="135" y2="75" stroke="#ea580c" stroke-width="2"/>
+            <line x1="210" y1="75" x2="235" y2="75" stroke="#ea580c" stroke-width="2"/>
+            <path d="M 275 95 L 275 145 L 225 145" fill="none" stroke="#ea580c" stroke-width="2"/>
+            <path d="M 135 145 L 72 145 L 72 95" fill="none" stroke="#ea580c" stroke-width="2"/>
 
-            <!-- Right: Controller + Driver + Motor -->
             <rect x="355" y="15" width="470" height="175" rx="12" fill="none" stroke="#cbd5e1" stroke-dasharray="4 4"/>
-            <text x="590" y="36" text-anchor="middle" font-weight="700" font-size="12" fill="#475569">B. CONTROLLER + DRIVER + MOTOR</text>
-            <rect x="370" y="55" width="115" height="50" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/><text x="427" y="84" text-anchor="middle" font-weight="700" font-size="12" fill="#1e40af">MCU / Controller</text>
-            <rect x="535" y="55" width="120" height="50" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/><text x="595" y="78" text-anchor="middle" font-weight="700" font-size="12" fill="#92400e">Transistor /</text><text x="595" y="94" text-anchor="middle" font-weight="700" font-size="12" fill="#92400e">Motor Driver</text>
-            <rect x="535" y="130" width="120" height="45" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/><text x="595" y="157" text-anchor="middle" font-weight="700" font-size="12" fill="#92400e">Power Source</text>
-            <rect x="700" y="55" width="110" height="50" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/><text x="755" y="84" text-anchor="middle" font-weight="700" font-size="12" fill="#065f46">Motor / Load</text>
+            <text x="590" y="36" text-anchor="middle" font-weight="700" font-size="12" fill="#475569">B. CONTROLLER + DRIVER + MOTOR (Trang 32)</text>
+            <rect x="370" y="55" width="115" height="50" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="427" y="84" text-anchor="middle" font-weight="700" font-size="12" fill="#1e40af">MCU / Controller</text>
+            <rect x="535" y="55" width="120" height="50" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/><text x="595" y="78" text-anchor="middle" font-weight="700" font-size="12" fill="#9a3412">Transistor /</text><text x="595" y="94" text-anchor="middle" font-weight="700" font-size="12" fill="#9a3412">Driver</text>
+            <rect x="535" y="130" width="120" height="45" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/><text x="595" y="157" text-anchor="middle" font-weight="700" font-size="12" fill="#9a3412">Power Source</text>
+            <rect x="700" y="55" width="110" height="50" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/><text x="755" y="84" text-anchor="middle" font-weight="700" font-size="12" fill="#166534">Motor / Load</text>
 
-            <line x1="485" y1="80" x2="531" y2="80" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#u5B)"/>
-            <text x="510" y="71" text-anchor="middle" font-size="9" font-weight="600" fill="#2563eb">signal</text>
-            <line x1="595" y1="130" x2="595" y2="109" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#u5O)"/>
-            <line x1="655" y1="80" x2="696" y2="80" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#u5O)"/>
-            <text x="676" y="71" text-anchor="middle" font-size="9" font-weight="600" fill="#d97706">power</text>
+            <line x1="485" y1="80" x2="531" y2="80" stroke="#2563eb" stroke-width="2.5" marker-end="url(#u5B)"/>
+            <text x="510" y="71" text-anchor="middle" font-size="9" font-weight="600" fill="#2563eb">control signal</text>
+            <line x1="595" y1="130" x2="595" y2="109" stroke="#ea580c" stroke-width="2.5" marker-end="url(#u5O)"/>
+            <line x1="655" y1="80" x2="696" y2="80" stroke="#ea580c" stroke-width="2.5" marker-end="url(#u5O)"/>
+            <text x="676" y="71" text-anchor="middle" font-size="9" font-weight="600" fill="#ea580c">controlled power</text>
           </svg>
         `,
         6: `
           <svg viewBox="0 0 840 205" class="w-full h-auto max-h-56 select-none">
             <defs>
-              <marker id="u6B" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b82f6"/></marker>
-              <marker id="u6G" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#10b981"/></marker>
+              <marker id="u6B" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/></marker>
+              <marker id="u6G" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#16a34a"/></marker>
             </defs>
-            <g class="diagram-box"><rect x="20" y="30" width="150" height="65" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/><text x="95" y="58" text-anchor="middle" font-weight="700" font-size="13" fill="#065f46">Input Devices</text><text x="95" y="76" text-anchor="middle" font-size="10" fill="#047857">Sensors / Buttons</text></g>
+            <!-- Page 39 Diagram -->
+            <g class="diagram-box"><rect x="20" y="30" width="150" height="65" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/><text x="95" y="58" text-anchor="middle" font-weight="700" font-size="13" fill="#166534">Input Devices</text><text x="95" y="76" text-anchor="middle" font-size="10" fill="#15803d">Sensors / Buttons</text></g>
             
-            <!-- CPU Box -->
-            <rect x="240" y="15" width="340" height="105" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
-            <text x="410" y="36" text-anchor="middle" font-weight="800" font-size="13" fill="#1e40af">CPU / MICROPROCESSOR</text>
+            <rect x="240" y="15" width="340" height="105" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+            <text x="410" y="36" text-anchor="middle" font-weight="800" font-size="13" fill="#1e40af">CPU / MICROPROCESSOR (Trang 39)</text>
             <rect x="255" y="46" width="145" height="60" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5"/>
             <text x="327" y="70" text-anchor="middle" font-weight="700" font-size="12" fill="#1e3a8a">Control Unit (CU)</text>
-            <text x="327" y="88" text-anchor="middle" font-size="10" fill="#3b82f6">Fetch &amp; Decode</text>
+            <text x="327" y="88" text-anchor="middle" font-size="10" fill="#2563eb">Fetch &amp; Decode</text>
 
             <rect x="420" y="46" width="145" height="60" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5"/>
             <text x="492" y="70" text-anchor="middle" font-weight="700" font-size="12" fill="#1e3a8a">ALU + Registers</text>
-            <text x="492" y="88" text-anchor="middle" font-size="10" fill="#3b82f6">Math, Logic &amp; Cache</text>
+            <text x="492" y="88" text-anchor="middle" font-size="10" fill="#2563eb">Math, Logic &amp; Cache</text>
 
-            <g class="diagram-box"><rect x="650" y="30" width="165" height="65" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/><text x="732" y="58" text-anchor="middle" font-weight="700" font-size="13" fill="#92400e">Output Devices</text><text x="732" y="76" text-anchor="middle" font-size="10" fill="#b45309">Display / Control Cmd</text></g>
+            <g class="diagram-box"><rect x="650" y="30" width="165" height="65" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/><text x="732" y="58" text-anchor="middle" font-weight="700" font-size="13" fill="#9a3412">Output Devices</text><text x="732" y="76" text-anchor="middle" font-size="10" fill="#c2410c">Display / Command</text></g>
 
-            <g class="diagram-box"><rect x="300" y="148" width="220" height="45" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="410" y="175" text-anchor="middle" font-weight="700" font-size="12" fill="#1e293b">Main Memory (Programs + Data)</text></g>
+            <g class="diagram-box"><rect x="300" y="148" width="220" height="45" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="2"/><text x="410" y="175" text-anchor="middle" font-weight="700" font-size="12" fill="#1e293b">Memory (Programs + Data)</text></g>
 
-            <line x1="170" y1="62" x2="236" y2="62" stroke="#10b981" stroke-width="2.5" marker-end="url(#u6G)"/>
-            <line x1="580" y1="62" x2="646" y2="62" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#u6B)"/>
-            <line x1="410" y1="120" x2="410" y2="148" stroke="#64748b" stroke-width="2.5"/>
-            <text x="530" y="138" font-size="10" font-weight="700" fill="#475569">Data / Address / Control Buses</text>
+            <line x1="170" y1="62" x2="236" y2="62" stroke="#16a34a" stroke-width="2.5" marker-end="url(#u6G)"/>
+            <line x1="580" y1="62" x2="646" y2="62" stroke="#2563eb" stroke-width="2.5" marker-end="url(#u6B)"/>
+            <line x1="410" y1="120" x2="410" y2="148" stroke="#475569" stroke-width="2.5"/>
+            <text x="530" y="138" font-size="10" font-weight="700" fill="#475569">data / address / control buses</text>
           </svg>
         `,
         7: `
           <svg viewBox="0 0 860 225" class="w-full h-auto max-h-60 select-none">
             <defs>
-              <marker id="u7G" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#10b981"/></marker>
-              <marker id="u7B" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b82f6"/></marker>
-              <marker id="u7O" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#f59e0b"/></marker>
+              <marker id="u7G" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#16a34a"/></marker>
+              <marker id="u7B" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/></marker>
+              <marker id="u7O" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ea580c"/></marker>
             </defs>
-            <!-- Sensor -->
-            <g class="diagram-box"><rect x="15" y="45" width="115" height="65" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/><text x="72" y="74" text-anchor="middle" font-weight="700" font-size="12" fill="#065f46">Sensor /</text><text x="72" y="91" text-anchor="middle" font-weight="700" font-size="12" fill="#065f46">Switch</text></g>
+            <!-- Page 43 & 46 Diagram -->
+            <g class="diagram-box"><rect x="15" y="45" width="115" height="65" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/><text x="72" y="74" text-anchor="middle" font-weight="700" font-size="12" fill="#166534">Sensor /</text><text x="72" y="91" text-anchor="middle" font-weight="700" font-size="12" fill="#166534">Switch</text></g>
 
-            <!-- MCU Chip Container -->
-            <rect x="175" y="15" width="365" height="130" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
-            <text x="357" y="34" text-anchor="middle" font-weight="800" font-size="12" fill="#1e40af">MICROCONTROLLER CHIP (MCU)</text>
-            <rect x="190" y="45" width="95" height="45" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/><text x="237" y="71" text-anchor="middle" font-weight="700" font-size="11" fill="#065f46">ADC / GPIO</text>
-            <rect x="305" y="45" width="110" height="45" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/><text x="360" y="65" text-anchor="middle" font-weight="700" font-size="11" fill="#1e3a8a">CPU + Program</text><text x="360" y="80" text-anchor="middle" font-size="9" fill="#3b82f6">Flash / RAM</text>
-            <rect x="435" y="45" width="90" height="45" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/><text x="480" y="71" text-anchor="middle" font-weight="700" font-size="11" fill="#92400e">PWM / GPIO</text>
-            <rect x="220" y="102" width="275" height="30" rx="6" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/><text x="357" y="121" text-anchor="middle" font-weight="600" font-size="10" fill="#1e40af">Internal Bus • Timers • EEPROM • UART / I²C / SPI</text>
+            <rect x="175" y="15" width="365" height="130" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+            <text x="357" y="34" text-anchor="middle" font-weight="800" font-size="12" fill="#1e40af">MICROCONTROLLER CHIP (Trang 43 &amp; 46)</text>
+            <rect x="190" y="45" width="95" height="45" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/><text x="237" y="71" text-anchor="middle" font-weight="700" font-size="11" fill="#166534">ADC / GPIO</text>
+            <rect x="305" y="45" width="110" height="45" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/><text x="360" y="65" text-anchor="middle" font-weight="700" font-size="11" fill="#1e3a8a">CPU + Program</text><text x="360" y="80" text-anchor="middle" font-size="9" fill="#2563eb">Flash / RAM</text>
+            <rect x="435" y="45" width="90" height="45" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/><text x="480" y="71" text-anchor="middle" font-weight="700" font-size="11" fill="#9a3412">PWM / GPIO</text>
+            <rect x="220" y="102" width="275" height="30" rx="6" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/><text x="357" y="121" text-anchor="middle" font-weight="600" font-size="10" fill="#1e40af">Internal Bus • Clock • EEPROM • UART / I²C / SPI</text>
 
-            <!-- Driver & Power & Actuator -->
-            <g class="diagram-box"><rect x="585" y="45" width="115" height="65" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/><text x="642" y="74" text-anchor="middle" font-weight="700" font-size="12" fill="#92400e">Driver /</text><text x="642" y="91" text-anchor="middle" font-weight="700" font-size="12" fill="#92400e">Interface</text></g>
-            <g class="diagram-box"><rect x="585" y="155" width="115" height="50" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/><text x="642" y="184" text-anchor="middle" font-weight="700" font-size="11" fill="#92400e">Power Supply</text></g>
-            <g class="diagram-box"><rect x="740" y="45" width="105" height="65" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="792" y="74" text-anchor="middle" font-weight="700" font-size="12" fill="#1e293b">Actuator</text><text x="792" y="91" text-anchor="middle" font-size="10" fill="#475569">(Fan / Motor)</text></g>
+            <g class="diagram-box"><rect x="585" y="45" width="115" height="65" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/><text x="642" y="74" text-anchor="middle" font-weight="700" font-size="12" fill="#9a3412">Load /</text><text x="642" y="91" text-anchor="middle" font-weight="700" font-size="12" fill="#9a3412">Driver</text></g>
+            <g class="diagram-box"><rect x="585" y="155" width="115" height="50" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/><text x="642" y="184" text-anchor="middle" font-weight="700" font-size="11" fill="#9a3412">Power Supply</text></g>
+            <g class="diagram-box"><rect x="740" y="45" width="105" height="65" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/><text x="792" y="74" text-anchor="middle" font-weight="700" font-size="12" fill="#1e293b">Actuator</text><text x="792" y="91" text-anchor="middle" font-size="10" fill="#475569">(Fan / Motor)</text></g>
 
-            <line x1="130" y1="77" x2="186" y2="77" stroke="#10b981" stroke-width="2.5" marker-end="url(#u7G)"/>
-            <line x1="285" y1="67" x2="301" y2="67" stroke="#3b82f6" stroke-width="2" marker-end="url(#u7B)"/>
-            <line x1="415" y1="67" x2="431" y2="67" stroke="#3b82f6" stroke-width="2" marker-end="url(#u7B)"/>
-            <line x1="525" y1="77" x2="581" y2="77" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#u7B)"/>
-            <line x1="642" y1="155" x2="642" y2="114" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#u7O)"/>
-            <line x1="700" y1="77" x2="736" y2="77" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#u7O)"/>
+            <line x1="130" y1="77" x2="186" y2="77" stroke="#16a34a" stroke-width="2.5" marker-end="url(#u7G)"/>
+            <line x1="285" y1="67" x2="301" y2="67" stroke="#2563eb" stroke-width="2" marker-end="url(#u7B)"/>
+            <line x1="415" y1="67" x2="431" y2="67" stroke="#2563eb" stroke-width="2" marker-end="url(#u7B)"/>
+            <line x1="525" y1="77" x2="581" y2="77" stroke="#2563eb" stroke-width="2.5" marker-end="url(#u7B)"/>
+            <line x1="642" y1="155" x2="642" y2="114" stroke="#ea580c" stroke-width="2.5" marker-end="url(#u7O)"/>
+            <line x1="700" y1="77" x2="736" y2="77" stroke="#ea580c" stroke-width="2.5" marker-end="url(#u7O)"/>
           </svg>
         `
       };
@@ -2450,9 +2509,12 @@
               ${filteredVocab.map(v => `
                 <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 hover:border-blue-400 transition">
                   <div class="flex items-start justify-between gap-2 mb-1">
-                    <div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
                       <span class="font-bold text-sm text-blue-700 dark:text-blue-400">${v.term}</span>
-                      <span class="text-[11px] font-mono text-slate-400 ml-1">${v.ipa}</span>
+                      <button onclick="speakTerm('${v.term.replace(/'/g, "\\'")}')" class="p-1 rounded-md bg-blue-100/80 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 hover:bg-blue-200 transition" title="Nghe phát âm tiếng Anh">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                      </button>
+                      <span class="text-[11px] font-mono text-slate-400">${v.ipa}</span>
                     </div>
                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 shrink-0">Unit ${v.unit}</span>
                   </div>
@@ -2573,7 +2635,7 @@
 
           <!-- Key Definitions -->
           <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800">
-            <h2 class="text-base font-bold text-slate-900 dark:text-white mb-4">Khái Niệm & Nguyên Lý Cốt Lõi</h2>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white mb-4">Khái Niệm & Nguyên Lý Cốt Lõi (Review for Final)</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               ${unit.definitions.map(d => `
                 <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
@@ -2582,49 +2644,64 @@
                 </div>
               `).join("")}
             </div>
+            ${unit.examFocusList ? `
+              <div class="mt-4 p-4 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60">
+                <div class="text-xs font-extrabold uppercase text-amber-800 dark:text-amber-400 mb-2">🎯 Exam Focus & Key Reminders (Trọng tâm ôn thi trong PDF):</div>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-xs text-slate-700 dark:text-slate-300">
+                  ${unit.examFocusList.map(item => `<li class="flex items-start gap-2"><span class="text-amber-600 font-bold">•</span><span>${item}</span></li>`).join("")}
+                </ul>
+              </div>
+            ` : ''}
           </div>
 
-          <!-- Unit 1 Concept Review OR Comparison Table -->
+          <!-- Unit 1 Concept Review (Automatic Door Example) -->
           ${unit.conceptExample ? `
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800">
-              <h2 class="text-base font-bold text-slate-900 dark:text-white mb-3">${unit.conceptExample.title}</h2>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 space-y-4">
+              <h2 class="text-base font-bold text-slate-900 dark:text-white">${unit.conceptExample.title}</h2>
               <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs sm:text-sm">
                   <thead>
                     <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
-                      <th class="p-3 rounded-tl-xl font-bold">Thành phần hệ thống</th>
-                      <th class="p-3 font-bold">Ví dụ trên cửa tự động</th>
-                      <th class="p-3 rounded-tr-xl font-bold">Chức năng cụ thể</th>
+                      <th class="p-3 font-bold">System Part</th>
+                      <th class="p-3 font-bold">Automatic-Door Example</th>
+                      <th class="p-3 font-bold">What It Does</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
                     ${unit.conceptExample.rows.map(r => `
-                      <tr>
-                        <td class="p-3 font-semibold text-blue-700 dark:text-blue-400">${r.part}</td>
-                        <td class="p-3 font-medium">${r.ex}</td>
+                      <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                        <td class="p-3 font-bold text-blue-700 dark:text-blue-400">${r.part}</td>
+                        <td class="p-3 font-medium text-slate-800 dark:text-slate-200">${r.ex}</td>
                         <td class="p-3 text-slate-600 dark:text-slate-300">${r.role}</td>
                       </tr>
                     `).join("")}
                   </tbody>
                 </table>
               </div>
-              <div class="mt-4 p-4 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60">
-                <div class="font-bold text-xs text-rose-700 dark:text-rose-400 uppercase mb-1.5">Lưu ý tránh nhầm lẫn khi đi thi (Do not confuse the roles):</div>
-                <ul class="list-disc list-inside text-xs text-slate-700 dark:text-slate-300 space-y-1">
-                  ${unit.conceptExample.warnings.map(w => `<li>${w}</li>`).join("")}
-                </ul>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60">
+                  <div class="text-xs font-bold uppercase text-emerald-800 dark:text-emerald-300 mb-1">A Good Explanation (Mẫu diễn đạt chuẩn)</div>
+                  <p class="text-xs italic text-slate-700 dark:text-slate-300 leading-relaxed">${unit.conceptExample.goodExplanation}</p>
+                </div>
+                <div class="p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60">
+                  <div class="text-xs font-bold uppercase text-rose-800 dark:text-rose-300 mb-1">Do Not Confuse the Roles (Tránh nhầm lẫn)</div>
+                  <ul class="space-y-1 text-xs text-slate-700 dark:text-slate-300">
+                    ${unit.conceptExample.warnings.map(w => `<li>• ${w}</li>`).join("")}
+                  </ul>
+                </div>
               </div>
             </div>
           ` : ''}
 
+          <!-- Comparison Tables (Units 2-7) -->
           ${unit.comparisonTable ? `
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800">
-              <h2 class="text-base font-bold text-slate-900 dark:text-white mb-3">Bảng So Sánh & Phân Loại Kỹ Thuật</h2>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white mb-3">Bảng Đối Chiếu & So Sánh Kỹ Thuật (Unit ${unit.id})</h2>
               <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs sm:text-sm">
                   <thead>
                     <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
-                      ${unit.comparisonTable.headers.map(h => `<th class="p-3 font-bold">${h}</th>`).join("")}
+                      ${unit.comparisonTable.headers.map(col => `<th class="p-3 font-bold">${col}</th>`).join("")}
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
@@ -2671,7 +2748,12 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               ${unitVocab.map(v => `
                 <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-                  <div class="font-bold text-sm text-blue-700 dark:text-blue-400">${v.term} <span class="text-[11px] font-mono text-slate-400 font-normal">${v.ipa}</span></div>
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="font-bold text-sm text-blue-700 dark:text-blue-400">${v.term} <span class="text-[11px] font-mono text-slate-400 font-normal">${v.ipa}</span></div>
+                    <button onclick="speakTerm('${v.term.replace(/'/g, "\\'")}')" class="p-1 rounded-md bg-blue-100/80 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 hover:bg-blue-200 transition shrink-0" title="Nghe phát âm tiếng Anh">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                    </button>
+                  </div>
                   <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">${v.vn}</div>
                   <div class="text-xs text-slate-600 dark:text-slate-300 mt-1">${v.def}</div>
                 </div>
